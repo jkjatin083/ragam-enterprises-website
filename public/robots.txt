@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jkjatin083.github.io/ragam-enterprises-website/sitemap.xml

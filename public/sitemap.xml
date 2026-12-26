@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://jkjatin083.github.io/ragam-enterprises-website/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://jkjatin083.github.io/ragam-enterprises-website/og-cover.jpg</image:loc>
+      <image:title>Ragam Enterprises — power cords, wire harnesses and cables</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jkjatin083.github.io/ragam-enterprises-website/images/products/3-pin-power-cords.webp</image:loc>
+      <image:title>3 Pin Power Cords manufactured by Ragam Enterprises, New Delhi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jkjatin083.github.io/ragam-enterprises-website/images/products/2-pin-power-cords.webp</image:loc>
+      <image:title>2 Pin Power Cords — flexible PVC moulded cords</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jkjatin083.github.io/ragam-enterprises-website/images/products/multi-color-wire-harness-assembly.webp</image:loc>
+      <image:title>Multi-color Wire Harness Assembly by Ragam Enterprises</image:title>
+    </image:image>
+  </url>
+</urlset>

@@ -1,0 +1,22 @@
+{
+  "name": "Ragam Enterprises — Power Cords, Wire Harnesses & Cables",
+  "short_name": "Ragam Enterprises",
+  "description": "GST-verified power cord, wire harness and cable manufacturer in Narela, New Delhi since 1983.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2ec",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "./android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
