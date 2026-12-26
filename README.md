@@ -14,7 +14,8 @@ Built with real 2K photography, a photography-first industrial art direction (Sp
 
 - **Real photography throughout** — copper wire coils, PVC granules, colour-coded wire bundles, cable reels and Ragam's own IndiaMART product photos, delivered as responsive WebP (`2400×1800` + `800×600` cards, up to `2560×1440` section imagery).
 - **Bright, moving design system** — electric blue → aqua CTAs, sun-yellow conversion accents, category-coded product cards, rainbow scroll progress, animated marquee band, count-up hero stats, floating photo tiles, a scroll-linked quality timeline and gradient-bordered live spec card. Fully documented in [`DESIGN.md`](./DESIGN.md).
-- **Product catalogue** — 9 featured products across Power Cords, Wiring Harness and Wires & Cables; instant category filter + keyword search across descriptions and specs; product dialogs with Overview / Specifications / Customisation tabs.
+- **Product catalogue** — 22 featured products across Power Cords (8), Wiring Harness (4) and Wires & Cables (10): 2-pin, 3-pin, computer, A/V and plastic cords; power supply, extension and DC power cords; home appliance & multi-colour harnesses, harness cords and connector cables; multi-core PVC, ribbon, HDMI, SATA, VGA, USB adapter, RCA, auxiliary, microphone and ESD grounding cables. Instant category filter + keyword search across descriptions and specs; product dialogs with Overview / Specifications / Customisation tabs.
+- **Catalogue expansion from IndiaMART** — the cable & power items from IndiaMART's [PCI cards / cables / adapters category page](https://dir.indiamart.com/indianexporters/pci-cards-adapters.html) were added as made-to-order products (Computer Cables, Power Cords, AV Cables and USB Converters groups). Non-cable groups on that page (motherboards, USB dongles/hubs, server processors, SCSI connectors) were intentionally excluded; photography uses Wikimedia Commons / Pexels sources with full credits in [`CREDITS.md`](./CREDITS.md).
 - **Custom-spec configurator** — choose family, connector/end, length and colour; live reference code (`RG-PC-3P-100-BK`), animated preview and one-click add to enquiry.
 - **Enquiry workflow** — persistent enquiry list (localStorage), React Hook Form + Zod validation, generated enquiry summary with copy-to-clipboard, IndiaMART hand-off and phone CTA. No backend required.
 - **Command palette** — `Ctrl + K` / `⌘K` quick search across products and page sections.
@@ -89,7 +90,7 @@ Dev-only 3D studio: `http://127.0.0.1:5173/?studio=1`.
 
 1. **Hero** — dark navy canvas, real copper / PVC / wire-bundle collage, count-up stats (`40+ yrs`, `36 products`, `15 yrs`), gradient CTAs.
 2. **Capability marquee** — bright electric → aqua band with product keywords.
-3. **Product range (`#products`)** — search + category filters, 9 category-coded product cards, spec dialogs, add-to-enquiry.
+3. **Product range (`#products`)** — search + category filters, 22 category-coded product cards, spec dialogs, add-to-enquiry.
 4. **Capabilities (`#capabilities`)** — dark bento: production rack, bright annealed copper, PVC batches, four manufacturing pillars (grommets, strain relief, testing & packing, wire bundles & looms).
 5. **About (`#about`)** — company facts (Est. 1983, GSTIN, turnover band, IndiaMART history) + real product showcase.
 6. **Customisation (`#customise`)** — interactive configurator, animated live spec card, 3-step custom order process.
@@ -132,11 +133,11 @@ Three product cards use Ragam Enterprises' own IndiaMART photos (`blend: true`) 
 
 ## SEO & metadata
 
-- `index.html` holds title, description, keywords, canonical, Open Graph/Twitter tags, theme colour, geo tags, LCP preload (`images/real/copper-coils.webp`) and four JSON-LD blocks (Organization + LocalBusiness, WebSite, ItemList of 9 Products, FAQPage).
+- `index.html` holds title, description, keywords, canonical, Open Graph/Twitter tags, theme colour, geo tags, LCP preload (`images/real/copper-coils.webp`) and four JSON-LD blocks (Organization + LocalBusiness, WebSite, ItemList of 22 Products, FAQPage).
 - `public/robots.txt` allows all crawlers and points to the sitemap.
 - `public/sitemap.xml` lists the canonical URL with `lastmod`, `changefreq`, `priority` and four image entries.
 - `public/og-cover.jpg` (1200×630) is regenerated from the live hero at 1440×756 DPR 2 and cropped with Sharp.
-- Primary keyword targets: *power cord manufacturer in Delhi / India, 2 pin power cord manufacturer, 3 pin power cord supplier, computer power cords, wire harness manufacturer New Delhi, PVC cable manufacturer, ribbon cable supplier, PVC cable compound supplier, copper wire conductor supplier, wire bundle manufacturer, custom power cords*.
+- Primary keyword targets: *power cord manufacturer in Delhi / India, 2 pin power cord manufacturer, 3 pin power cord supplier, power supply cords, extension cords, DC power cords, computer power cords, wire harness manufacturer New Delhi, harness cords, connector cables, PVC cable manufacturer, ribbon cable supplier, PVC cable compound supplier, copper wire conductor supplier, wire bundle manufacturer, HDMI cable manufacturer, VGA cable supplier, SATA cable manufacturer, USB adapter cables, RCA cable supplier, auxiliary cable manufacturer, microphone cable manufacturer, ESD grounding cord supplier, custom power cords*.
 
 ## Deployment
 

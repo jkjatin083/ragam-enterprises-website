@@ -1,6 +1,6 @@
 # Image credits & usage
 
-This site uses a mix of Ragam Enterprises' own catalogue photography and licensed stock / public-domain photography. All stock imagery is **representative industry photography** — it does not depict Ragam Enterprises' own factory, staff or finished products unless explicitly labelled “Ragam product photo”. All images were cropped, colour-graded, resized and converted to WebP for performance.
+This site uses a mix of Ragam Enterprises' own catalogue photography, Pexels licensed photography, and Wikimedia Commons photography (public domain and Creative Commons). All stock / Commons imagery is **representative product or industry photography** — it does not depict Ragam Enterprises' own factory, staff or finished products unless explicitly labelled “Ragam product photo”. Images were cropped, colour-graded, resized and converted to WebP for performance.
 
 The same record is available in the site UI via **Footer → Image credits**.
 
@@ -31,38 +31,59 @@ Source pattern: `https://www.pexels.com/photo/<id>/`
 | [#30367510](https://www.pexels.com/photo/30367510/) | `images/real/cable-reels.webp` | Cable reels in a manufacturing plant — Quality & Process feature |
 | [#20609457](https://www.pexels.com/photo/20609457/) | `images/real/cable-reels-outdoor.webp` | Stacked cable reels — Quality & Process inset |
 | [#14071432](https://www.pexels.com/photo/14071432/) | `images/real/neon-plug.webp` | Neon-lit plug & socket — Contact CTA band |
+| [#39234197](https://www.pexels.com/photo/39234197/) | `images/products/extension-cords.webp` (+ `-sm`) | Multi-socket power strip — Extension Cords card |
 
 Pexels License summary: free to use, no attribution required (credit given here voluntarily), modification permitted; not to be sold unaltered or used to imply endorsement by people or brands depicted.
 
 ## 3. Wikimedia Commons
 
-| File | Author | Licence | Used for |
-| --- | --- | --- | --- |
-| [IDC-10 female connector on flat cable (01)](https://commons.wikimedia.org/wiki/File:IDC-10_female_connector_on_flat_cable_(01).jpg) | Retired electrician | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | `images/products/ribbon-cables.webp` (+ `-sm`) — cropped, colour-graded and resized |
+All Wikimedia photos below are representative product photography of each cable type (not Ragam Enterprises products). Source files were cropped, resized and optimised for the product cards.
 
-## 4. Brand & vector assets
+| Product card | Commons file | Author | Licence |
+| --- | --- | --- | --- |
+| Ribbon Cables | [IDC-10 female connector on flat cable (01)](https://commons.wikimedia.org/wiki/File:IDC-10_female_connector_on_flat_cable_(01).jpg) | Retired electrician | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Power Supply Cords | [U.S. power cord IEC 320.agr.jpg](https://commons.wikimedia.org/wiki/File:U.S._power_cord_IEC_320.agr.jpg) | ArnoldReinhold | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| DC Power Cords | [2.1 mm DC Plug.jpg](https://commons.wikimedia.org/wiki/File:2.1_mm_DC_Plug.jpg) | oomlout | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Harness Cords | [Cable-lacing-harness-mockup.jpg](https://commons.wikimedia.org/wiki/File:Cable-lacing-harness-mockup.jpg) | David J. Fred (Dfred) | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) |
+| Connector Cables | [BNC connector with 10BASE2 cable-92170.jpg](https://commons.wikimedia.org/wiki/File:BNC_connector_with_10BASE2_cable-92170.jpg) | Raimond Spekking | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| HDMI Cables | [Computer HDMI cable (2026).jpg](https://commons.wikimedia.org/wiki/File:Computer_HDMI_cable_(2026).jpg) | Gpkp | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| SATA Cables | [SATA-cable.jpg](https://commons.wikimedia.org/wiki/File:SATA-cable.jpg) | Evan-Amos | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| VGA Cables | [Vga-cable.jpg](https://commons.wikimedia.org/wiki/File:Vga-cable.jpg) | Evan-Amos | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| USB Adapter Cables | [USB A & B cable.agr.jpg](https://commons.wikimedia.org/wiki/File:USB_A_%26_B_cable.agr.jpg) | ArnoldReinhold | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| RCA Cables | [Cinch-Stecker.jpg](https://commons.wikimedia.org/wiki/File:Cinch-Stecker.jpg) | Wollschaf | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Auxiliary Cables | [Audio-TRS-Mini-Plug.jpg](https://commons.wikimedia.org/wiki/File:Audio-TRS-Mini-Plug.jpg) | Evan-Amos | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| Microphone Cables | [Microphone Cables (2011-02-07 by Kevin B 3).jpg](https://commons.wikimedia.org/wiki/File:Microphone_Cables_(2011-02-07_by_Kevin_B_3).jpg) | Kevin B 3 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| ESD Grounding Cords | [AntiStatic-Wrist-Guard.jpg](https://commons.wikimedia.org/wiki/File:AntiStatic-Wrist-Guard.jpg) | Evan-Amos | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+
+Modifications: cropped to 4:3, resized to 2400×1800 (and 800×600 `-sm`), mild brightness/sharpening adjustments, re-encoded as WebP. The SATA-cable.jpg source (750×500) was upscaled with Lanczos3 and lightly sharpened. CC BY / CC BY-SA items remain under their original licences; attribution is provided here, in the site's Image credits dialog, and in the repository history.
+
+## 4. New items added from the IndiaMART category page
+
+The product range additions (Power Supply Cords, Extension Cords, DC Power Cords, Harness Cords, Connector Cables, HDMI Cables, SATA Cables, VGA Cables, USB Adapter Cables, RCA Cables, Auxiliary Cables, Microphone Cables and ESD Grounding Cords) were selected from the cable and power groups listed on IndiaMART's [Computer PCI Cards, Cables, Adapters and IO Modules exporters directory](https://dir.indiamart.com/indianexporters/pci-cards-adapters.html): Computer Cables, Power Cords, AV Cables and USB Converters. Non-cable groups on that page (motherboards, USB dongles/hubs, server processors, SCSI connectors) were intentionally excluded. Product descriptions and specs are indicative and follow Ragam's made-to-order manufacturing language; confirm details with Ragam before ordering.
+
+## 5. Brand & vector assets
 
 - Ragam Enterprises logo mark (vector) was recreated from the company's supplied logo geometry for crisp rendering at all sizes (`src/lib/logo-data.ts`, `Logo.tsx`, `favicon.svg`, PWA icons).
 - The dev-only 3D cord models and 3D brand mark in `src/three/` are original procedural renders created for this project and are not part of the production homepage imagery.
-- Product names, catalogue copy and company facts are derived from Ragam Enterprises' IndiaMART storefront and catalogue pages, and Ragam's existing internal ERP records.
+- Product names, catalogue copy and company facts are derived from Ragam Enterprises' IndiaMART storefront and catalogue pages, the provided IndiaMART category page, and Ragam's existing internal ERP records.
 
-## 5. Source files
+## 6. Source files
 
-Originals used by `scripts/process-images.mjs` live in `assets-source/` (outside `public/`). Stock source files are kept under their download names (e.g. `assets-source/stock/pexels-11133641.jpg`).
+Originals used by `scripts/process-images.mjs` live in `assets-source/` (outside `public/`). Stock source files are kept under their download names (e.g. `assets-source/stock/pexels-11133641.jpg`, `assets-source/stock/commons-hdmi-cable.jpg`).
 
 To add or swap an image:
 
-1. Place the original in `assets-source/` (Ragam photos) or `assets-source/stock/` (stock).
+1. Place the original in `assets-source/` (Ragam photos) or `assets-source/stock/` (stock / Commons).
 2. Add or update the corresponding block in `scripts/process-images.mjs`.
 3. Run `npm.cmd run images`.
 4. Update the Pexels/Wikimedia list in `src/components/site/Footer.tsx` **and** this file.
 5. Update alt text in the consuming component and any affected “representative image” labels.
 
-## 6. Fonts
+## 7. Fonts
 
 - **Sora**, **Manrope**, **JetBrains Mono** — self-hosted via `@fontsource-variable/*`, SIL Open Font License 1.1.
 
-## 7. Inspiration
+## 8. Inspiration
 
 - [UKB Electronics — Electronics Products](https://ukbelectronics.com/electronics-products/) — referenced for bright colour energy and component motion ideas only. No imagery, logo, copy or code was copied.
 - [SpaceX](https://www.spacex.com/) via the awesome-design-md style library — referenced for photography-first layout principles.

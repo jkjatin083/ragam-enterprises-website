@@ -49,6 +49,7 @@ const PEXELS_CREDITS = [
   { id: '30367510', use: 'Cable reels — Quality & process feature image' },
   { id: '20609457', use: 'Cable reels outdoors — Quality & process inset' },
   { id: '14071432', use: 'Neon plug & socket — Contact banner' },
+  { id: '39234197', use: 'Power strip — Extension Cords card photograph' },
 ]
 
 const WIKI_CREDITS = [
@@ -60,6 +61,104 @@ const WIKI_CREDITS = [
     fileUrl:
       'https://commons.wikimedia.org/wiki/File:IDC-10_female_connector_on_flat_cable_(01).jpg',
     use: 'Ribbon Cables card photograph — cropped and resized',
+  },
+  {
+    title: 'U.S. power cord IEC 320.agr.jpg',
+    author: 'ArnoldReinhold',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:U.S._power_cord_IEC_320.agr.jpg',
+    use: 'Power Supply Cords card photograph — cropped, resized and optimised',
+  },
+  {
+    title: '2.1 mm DC Plug.jpg',
+    author: 'oomlout',
+    license: 'CC BY-SA 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:2.1_mm_DC_Plug.jpg',
+    use: 'DC Power Cords card photograph — resized and optimised',
+  },
+  {
+    title: 'Cable-lacing-harness-mockup.jpg',
+    author: 'David J. Fred (Dfred)',
+    license: 'CC BY-SA 2.5',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5/',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:Cable-lacing-harness-mockup.jpg',
+    use: 'Harness Cords card photograph — resized and colour-graded',
+  },
+  {
+    title: 'BNC connector with 10BASE2 cable-92170.jpg',
+    author: 'Raimond Spekking',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    fileUrl:
+      'https://commons.wikimedia.org/wiki/File:BNC_connector_with_10BASE2_cable-92170.jpg',
+    use: 'Connector Cables card photograph — cropped, resized and optimised',
+  },
+  {
+    title: 'Computer HDMI cable (2026).jpg',
+    author: 'Gpkp',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:Computer_HDMI_cable_(2026).jpg',
+    use: 'HDMI Cables card photograph — cropped, resized and optimised',
+  },
+  {
+    title: 'SATA-cable.jpg',
+    author: 'Evan-Amos',
+    license: 'Public domain',
+    licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:SATA-cable.jpg',
+    use: 'SATA Cables card photograph — cropped, upscaled and optimised',
+  },
+  {
+    title: 'Vga-cable.jpg',
+    author: 'Evan-Amos',
+    license: 'Public domain',
+    licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:Vga-cable.jpg',
+    use: 'VGA Cables card photograph — cropped, resized and optimised',
+  },
+  {
+    title: 'USB A & B cable.agr.jpg',
+    author: 'ArnoldReinhold',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:USB_A_%26_B_cable.agr.jpg',
+    use: 'USB Adapter Cables card photograph — cropped, resized and optimised',
+  },
+  {
+    title: 'Cinch-Stecker.jpg',
+    author: 'Wollschaf',
+    license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:Cinch-Stecker.jpg',
+    use: 'RCA Cables card photograph — cropped, resized and optimised',
+  },
+  {
+    title: 'Audio-TRS-Mini-Plug.jpg',
+    author: 'Evan-Amos',
+    license: 'Public domain',
+    licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:Audio-TRS-Mini-Plug.jpg',
+    use: 'Auxiliary Cables card photograph — cropped, resized and optimised',
+  },
+  {
+    title: 'Microphone Cables (2011-02-07 by Kevin B 3).jpg',
+    author: 'Kevin B 3',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+    fileUrl:
+      'https://commons.wikimedia.org/wiki/File:Microphone_Cables_(2011-02-07_by_Kevin_B_3).jpg',
+    use: 'Microphone Cables card photograph — cropped, resized and optimised',
+  },
+  {
+    title: 'AntiStatic-Wrist-Guard.jpg',
+    author: 'Evan-Amos',
+    license: 'Public domain',
+    licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:AntiStatic-Wrist-Guard.jpg',
+    use: 'ESD Grounding Cords card photograph — cropped, resized and optimised',
   },
 ]
 
@@ -149,6 +248,12 @@ function CreditsDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o
                 </li>
               ))}
             </ul>
+            <p className="mt-2.5 text-xs">
+              Wikimedia Commons photographs are representative product photography of each cable
+              type — they do not depict Ragam Enterprises products. Images were cropped, resized
+              and optimised. CC BY / CC BY-SA images are credited to their authors under the
+              linked licences.
+            </p>
           </section>
 
           <p className="rounded-2xl border border-line/80 bg-mist/70 p-3.5 text-xs">

@@ -225,6 +225,46 @@ async function run() {
       .toBuffer()
     await writeReal(buf, 'neon-plug', 2400, 1600)
   }
+
+  /* --------------- Additional cable & power range (from IndiaMART) ---------- */
+
+  async function writePhotoCard(fileName, cardName, options = {}) {
+    const { quality = 94, sharpen = null, modulate = null, position = 'centre' } = options
+    let img = sharp(path.join(stock, fileName))
+      .rotate()
+      .resize(MASTER.width, MASTER.height, { fit: 'cover', position })
+    if (modulate) img = img.modulate(modulate)
+    if (sharpen) img = img.sharpen(sharpen)
+    const buf = await img.jpeg({ quality }).toBuffer()
+    await writeCard(buf, cardName)
+  }
+
+  // Power Supply Cords — IEC power cord coil
+  await writePhotoCard('commons-us-iec-cord.jpg', 'power-supply-cords', { position: 'centre', quality: 94 })
+  // Extension Cords — multi-socket extension board
+  await writePhotoCard('pexels-39234197.jpg', 'extension-cords', { modulate: { brightness: 1.02 }, quality: 94 })
+  // DC Power Cords — 2.1 mm DC barrel plug
+  await writePhotoCard('commons-dc-plug.jpg', 'dc-power-cords', { quality: 94 })
+  // Harness Cords — loomed blue cable harness
+  await writePhotoCard('commons-cable-harness.jpg', 'harness-cords', { modulate: { brightness: 1.03 }, quality: 94 })
+  // Connector Cables — BNC connector on coaxial cable
+  await writePhotoCard('commons-bnc-cable.jpg', 'connector-cables', { quality: 94 })
+  // HDMI Cables — coiled HDMI cable
+  await writePhotoCard('commons-hdmi-cable.jpg', 'hdmi-cables', { modulate: { brightness: 1.03 }, quality: 94 })
+  // SATA Cables — SATA cable with connector (750×500 public-domain source, upscaled)
+  await writePhotoCard('commons-sata-cable.jpg', 'sata-cables', { sharpen: { sigma: 1.05, m: 0.7 }, quality: 96 })
+  // VGA Cables — moulded blue VGA connector
+  await writePhotoCard('commons-vga-cable.jpg', 'vga-cables', { quality: 94 })
+  // USB Adapter Cables — USB A & B cable
+  await writePhotoCard('commons-usb-cable.jpg', 'usb-adapter-cables', { quality: 94 })
+  // RCA Cables — colour-coded RCA plugs
+  await writePhotoCard('commons-rca-cable.jpg', 'rca-cables', { quality: 94 })
+  // Auxiliary Cables — 3.5 mm TRS plug
+  await writePhotoCard('commons-aux-cable.jpg', 'auxiliary-cables', { quality: 94 })
+  // Microphone Cables — XLR / audio connectors
+  await writePhotoCard('commons-microphone-cable.jpg', 'microphone-cables', { quality: 94 })
+  // ESD Grounding Cords — antistatic wrist strap with coiled grounding cord
+  await writePhotoCard('commons-esd-grounding.jpg', 'esd-grounding-cords', { modulate: { brightness: 1.02 }, quality: 94 })
 }
 
 run().catch((err) => {

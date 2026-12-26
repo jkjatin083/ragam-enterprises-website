@@ -161,7 +161,7 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 | --- | --- | --- | --- |
 | 1 | Header + Hero | Ink navy (`#090d1c → #0b1124`), grid lines, radial electric + aqua glows | Cinematic first impression, real-photo collage |
 | 2 | Capability marquee | **Bright gradient band** (electric deep → electric → aqua → teal) | Burst of UKB-style colour + product keywords |
-| 3 | Product catalogue | Warm paper (`#f5f2ec`), white cards | Calm, scannable browsing of 9 products |
+| 3 | Product catalogue | Warm paper (`#f5f2ec`), white cards | Calm, scannable browsing of 22 products |
 | 4 | Capabilities bento | Ink (`#0b1020`) | Material story — cable rack, conductor, PVC batches, pillars |
 | 5 | Story / About | Paper | Credibility facts grid + real harness photograph |
 | 6 | Configurator | Warm gradient (`#f5f2ec → #ece7dd`) | Interactive spec builder with dark gradient-bordered spec card |
@@ -232,16 +232,15 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 - **Full-width, edge-to-edge.** `.container-page` sets `width:100%; max-width:none; padding-inline: clamp(1.5rem, 3vw, 3.25rem)`. Do **not** reintroduce a centered `max-w-7xl` page shell.
 - Inner text blocks may use local max-widths (`max-w-xl`–`max-w-3xl`) for readable line lengths.
 - Section rhythm: `py-20` mobile → `py-24/py-28` desktop; inner grid gaps `1rem–1.5rem`.
-- Header heights: top `82px` (dark, over hero), scrolled `68px` (warm paper blur + hairline shadow). Desktop nav appears at `xl+` with `text-base font-semibold` links; mobile uses a full-height left sheet.
+- Header heights: top `82px`, scrolled `68px`. The sticky menubar is **always off-white** (`bg-paper/92` + blur, dark logo and ink text) — at the top of the page it sits directly under the thin dark utility strip, and on scroll it only tightens and gains a soft hairline shadow. It never flips to a dark bar over the hero. Desktop nav appears at `xl+` with `text-base font-semibold` links; mobile uses a full-height left sheet.
 - Z-index map: scroll progress `z-[70]`, header/utility `z-40`, hero collage tiles `z-10`/`z-20`, overlays/dialogs from Radix.
 
 ## 6. Component Blueprint
 
 ### Header & navigation
 - Dark utility strip (`h-9`) with phone + GST note; float rainbow scroll-progress bar across the very top.
-- Sticky header transitions from transparent-dark to `bg-paper/88` blur. Logo swaps light/dark variant.
+- Sticky menubar is always off-white (`bg-paper/92` + `backdrop-blur-xl`, hairline `border-line/70`), with the dark logo mark, ink nav links and light search/menu pills in **both** top and scrolled states; only height (`82px → 68px`) and a soft scroll shadow change. The Enquiry pill stays a bright electric gradient with a white count badge.
 - Nav links & Products trigger use `.animated-underline`; Products mega-menu has two columns (range links with category dots + 5 featured products with thumbnails).
-- Always-visible **gradient Enquiry pill** with white count badge when items are in the enquiry list.
 - Search pill opens the `⌘K` command palette.
 
 ### Buttons
@@ -300,8 +299,8 @@ All animation is purposeful and restrained to reinforce the engineering story:
 
 ## 8. Photography
 
-- **Product cards:** Ragam Enterprises' own IndiaMART photos for 3-Pin Power Cords, Computer Cords and Multi-color Wire Harness Assembly (upscaled + studio-composited); Pexels product photography for the remaining cards. All are WebP, 2400×1800 + 800×600 (`-sm`) responsive variants.
-- **Real section & hero photography (Pexels / Wikimedia):** `copper-coils` (hero), `pvc-granules` (hero + capabilities), `wire-bundles` (hero), `cables-rack` (capabilities), `cable-reels` + `cable-reels-outdoor` (quality), `neon-plug` (CTA band). Ribbon cable card uses a CC0 Wikimedia photo.
+- **Product cards (22 total — Power Cords 08, Wiring Harness 04, Wires & Cables 10):** Ragam Enterprises' own IndiaMART photos for 3-Pin Power Cords, Computer Cords and Multi-color Wire Harness Assembly (upscaled + studio-composited); Pexels product photography for 2-Pin, Audio & Video, Plastic, Home Appliances Wiring Harness and Extension Cords; Wikimedia Commons photography (public domain / CC BY / CC BY-SA, credited) for the added cable range — Ribbon, Power Supply, DC Power, Harness Cords, Connector, HDMI, SATA, VGA, USB Adapter, RCA, Auxiliary, Microphone and ESD Grounding Cords. All are WebP, 2400×1800 + 800×600 (`-sm`) responsive variants.
+- **Real section & hero photography (Pexels):** `copper-coils` (hero), `pvc-granules` (hero + capabilities), `wire-bundles` (hero), `cables-rack` (capabilities), `cable-reels` + `cable-reels-outdoor` (quality), `neon-plug` (CTA band).
 - **Alt text formula:** `{Subject} — {qualifier} | Ragam Enterprises, New Delhi` for products; descriptive + “representative” disclaimers for stock imagery. Decorative images use `alt=""`.
 - **Disclosure:** every stock/representative image is labelled in-context (“Representative image”, “Ragam product photo”, footer credits, CTA corner tag). The full credit list lives in `Footer.tsx` → Image credits dialog, mirrored in `CREDITS.md`.
 - **Image pipeline:** `node scripts/process-images.mjs` (`npm run images`) rebuilds everything from `assets-source/` into `public/images/{products,real}`. Never edit generated WebPs by hand.
@@ -332,6 +331,7 @@ All animation is purposeful and restrained to reinforce the engineering story:
 
 **Don't**
 - Don't wrap the page in a centered `max-w-*` container.
+- Don't flip the sticky menubar to a dark bar at the top of the page — it stays off-white (`bg-paper/92` + blur) in every scroll state.
 - Don't fill whole sections with rainbow gradients or use sun yellow as a large text background.
 - Don't apply `object-cover` to `blend: true` product photos.
 - Don't mount the Three.js studio on the homepage (it stays dev-only behind `?studio=`).

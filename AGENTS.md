@@ -64,6 +64,8 @@ CREDITS.md                     Photography credits and usage
 8. **Respect reduced motion.** New animations use `motion/react` (`useReducedMotion`, `MotionConfig reducedMotion="user"` already wraps the app) or CSS that is disabled inside the `prefers-reduced-motion` block in `src/index.css`.
 9. **TypeScript is strict about unused locals.** Run `npx.cmd tsc -b` after edits. `tsconfig.app.json` uses `paths: { "@/*": ["./src/*"] }` without `baseUrl` (TS 7).
 10. **Motion typing:** define reusable easings as `[number, number, number, number]` tuples when used inside `Variants`.
+11. **Menubar is always off-white.** The sticky `<header>` in `Header.tsx` uses `bg-paper/92 text-ink backdrop-blur-xl` in both top and scrolled states (only height and a scroll shadow change). Keep the dark logo, ink nav links and light search/menu pills; the utility strip above stays dark.
+12. **Catalogue size:** 22 featured products in `src/lib/data.ts` — Power Cords 8, Wiring Harness 4, Wires & Cables 10 — selected from Ragam's 36 IndiaMART listings and the cable/power groups on IndiaMART's [PCI cards/adapters category page](https://dir.indiamart.com/indianexporters/pci-cards-adapters.html). Header mega-menu shows the first 5 (`PRODUCTS.slice(0, 5)`); keep new items grouped by category. When adding products, update `index.html` (ItemList JSON-LD `numberOfItems` + item, keywords), `Footer.tsx` credits / `CREDITS.md` for any new imagery, and `README.md` counts.
 
 ## Design change checklist
 

@@ -31,9 +31,9 @@ const NAV_LINKS = [
 ]
 
 const CATEGORY_LINKS: { id: CategoryId; label: string; note: string; dot: string }[] = [
-  { id: 'power-cords', label: 'Power cords', note: '2-pin, 3-pin, computer, A/V & plastic', dot: 'bg-electric' },
-  { id: 'wiring-harness', label: 'Wiring harness', note: 'Appliance & multi-colour assemblies', dot: 'bg-tangerine' },
-  { id: 'wires-cables', label: 'Wires & cables', note: 'Multi-core PVC & ribbon cables', dot: 'bg-grape' },
+  { id: 'power-cords', label: 'Power cords', note: 'Moulded, supply, extension & DC cords', dot: 'bg-electric' },
+  { id: 'wiring-harness', label: 'Wiring harness', note: 'Appliance, harness cord & connector assemblies', dot: 'bg-tangerine' },
+  { id: 'wires-cables', label: 'Wires & cables', note: 'Multi-core, ribbon, AV, computer & USB cables', dot: 'bg-grape' },
 ]
 
 function Thumb({ product, className }: { product: Product; className?: string }) {
@@ -113,13 +113,11 @@ export function Header() {
         </div>
       </div>
 
-      {/* Sticky header */}
+      {/* Sticky header — always off-white for a calm, consistent menubar */}
       <header
         className={cn(
-          'sticky top-0 z-40 transition-all duration-300',
-          scrolled
-            ? 'border-b border-line/70 bg-paper/88 text-ink shadow-[0_14px_40px_-30px_rgba(11,16,32,0.45)] backdrop-blur-xl'
-            : 'border-b border-white/6 bg-[#090d1c] text-white',
+          'sticky top-0 z-40 border-b border-line/70 bg-paper/92 text-ink backdrop-blur-xl transition-all duration-300',
+          scrolled && 'shadow-[0_14px_40px_-30px_rgba(11,16,32,0.45)]',
         )}
       >
         <div
@@ -133,7 +131,7 @@ export function Header() {
             aria-label="Ragam Enterprises — power cord and wire harness manufacturer in New Delhi"
             className="shrink-0 rounded-lg"
           >
-            <RagamLogo onDark={!scrolled} compact={scrolled} />
+            <RagamLogo compact={scrolled} />
           </a>
 
           <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary navigation">
@@ -147,10 +145,7 @@ export function Header() {
                 aria-expanded={productsOpen}
                 aria-haspopup="true"
                 onClick={() => setProductsOpen((v) => !v)}
-                className={cn(
-                  'animated-underline inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 text-base font-semibold transition-colors',
-                  scrolled ? 'text-ink/80 hover:bg-ink/5 hover:text-ink' : 'text-white/80 hover:bg-white/8 hover:text-white',
-                )}
+                className="animated-underline inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 text-base font-semibold text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink"
               >
                 Products
                 <ChevronDown
@@ -193,7 +188,7 @@ export function Header() {
                         }}
                         className="mt-2 inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-teal-deep hover:underline"
                       >
-                        See all 9 featured products
+                        See all {PRODUCTS.length} featured products
                         <ArrowUpRight className="size-3.5" />
                       </button>
                     </div>
@@ -225,10 +220,7 @@ export function Header() {
               <a
                 key={link.href}
                 href={link.href}
-                className={cn(
-                  'animated-underline inline-flex h-10 items-center rounded-full px-3.5 text-base font-semibold transition-colors',
-                  scrolled ? 'text-ink/80 hover:bg-ink/5 hover:text-ink' : 'text-white/80 hover:bg-white/8 hover:text-white',
-                )}
+                className="animated-underline inline-flex h-10 items-center rounded-full px-3.5 text-base font-semibold text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink"
               >
                 {link.label}
               </a>
@@ -240,12 +232,7 @@ export function Header() {
               type="button"
               onClick={openSearch}
               aria-label="Search products and sections"
-              className={cn(
-                'inline-flex h-10 items-center gap-2 rounded-full border px-3 text-xs font-semibold transition-all duration-300',
-                scrolled
-                  ? 'border-line bg-white/70 text-ink/70 hover:border-electric/45 hover:text-electric-deep'
-                  : 'border-white/12 bg-white/6 text-white/75 hover:border-sun/45 hover:bg-white/12 hover:text-sun',
-              )}
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-white/70 px-3 text-xs font-semibold text-ink/70 transition-all duration-300 hover:border-electric/45 hover:bg-white hover:text-electric-deep"
             >
               <Search className="size-4" />
               <span className="hidden font-mono text-[0.625rem] tracking-widest xl:inline">⌘K</span>
@@ -270,12 +257,7 @@ export function Header() {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className={cn(
-                'inline-flex size-10 items-center justify-center rounded-full border transition xl:hidden',
-                scrolled
-                  ? 'border-line bg-white/70 text-ink'
-                  : 'border-white/15 bg-white/6 text-white',
-              )}
+              className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-white/70 text-ink transition hover:border-ink/20 hover:bg-white xl:hidden"
             >
               <Menu className="size-4.5" />
             </button>

@@ -361,8 +361,8 @@ export function ProductCatalog() {
               No products match that search
             </h3>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Try a different keyword like “3 pin”, “harness”, “ribbon” or “PVC”, or reset the
-              filters to see all nine featured products.
+              Try a different keyword like “3 pin”, “harness”, “HDMI” or “PVC”, or reset the
+              filters to see all {PRODUCTS.length} featured products.
             </p>
             <Button
               type="button"
