@@ -16,6 +16,7 @@ import { Hero } from '@/components/site/Hero'
 import { Industries } from '@/components/site/Industries'
 import { Process } from '@/components/site/Process'
 import { ProductCatalog } from '@/components/site/ProductCatalog'
+import { Product3DStudio } from '@/components/site/Product3DStudio'
 import { ProductDialog } from '@/components/site/ProductDialog'
 import { ScrollProgress } from '@/components/site/ScrollProgress'
 import { Story } from '@/components/site/Story'
@@ -55,6 +56,7 @@ function Site() {
           <Hero />
           <CapabilityMarquee />
           <ProductCatalog />
+          <Product3DStudio />
           <Capabilities />
           <Story />
           <Configurator />

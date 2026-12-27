@@ -131,6 +131,7 @@ motion:
   hover-lift: "translateY(-6px) on product cards; -4px to -6px on interactive cards"
   hero-film: "full-bleed 8 s muted looping process film (1920×1080, 24 fps) behind centered copy, brightness 1.2, subtle pointer parallax; pauses when scrolled out of view"
   hero-particles: "lightweight canvas constellation drifting on the open sides of the hero, pointer-linked and paused off-screen"
+  product-3d: "lazy WebGL studio (auto-opens on viewport approach, wire harness default): orbit/zoom, hotspot + click-part inspection, exploded slider, finish colourways, wireframe, Iso/Front/Top cameras, Ink/Studio/Electric backdrops; meshopt-compressed GLBs"
   marquee: "single tilted ink band (#070b18) drifting right, 46s linear loop; pauses on hover"
   scroll-progress: "3px rainbow bar fixed top, spring scaleX, with a comet head"
   timeline: "scroll-linked scaleY spring line in Quality & Process (electric→aqua→tangerine) with a travelling pulse dot at the progress head"
@@ -164,6 +165,7 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 | 1 | Header + Hero | Floating off-white glass pill over full-bleed process film (`ragam-hero-8s.mp4`) under a light radial ink scrim, `#050915` fallback | Cinematic first impression, centered copy over visible film |
 | 2 | Capability marquee | **Ink band** (`#070b18`) with teal-dot product keywords | Dark grounding strip between hero film and paper catalogue |
 | 3 | Product catalogue | Warm paper (`#f5f2ec`), white cards | Calm, scannable browsing of 22 products |
+| 3b | 3D product studio (`#studio3d`) | Ink (`#070b18`) with aurora/grid backdrop | Interactive GLB previews — lazy WebGL, opens by default on approach |
 | 4 | Capabilities bento | Ink (`#0b1020`) | Material story — cable rack, conductor, PVC batches, pillars |
 | 5 | Story / About | Paper | Credibility facts grid + real harness photograph |
 | 6 | Configurator | Warm gradient (`#f5f2ec → #ece7dd`) | Interactive spec builder with dark gradient-bordered spec card |
@@ -288,6 +290,11 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 ### Marquee & scroll progress
 - Single tilted ink band (`#070b18`, `rotate-[0.75deg]`, `scale-[1.04]`) drifting right with teal dot separators, a teal→sun top hairline and matching `#070b18` edge fades; `marquee-track-reverse` runs a 46s linear loop and pauses on hover. The list is repeated four times so the `-50%` loop stays seamless on ultrawide screens. The wrapper carries an ink `#070b18` background and `-mt-4` overlap so the strip sits flush against the hero film's bottom edge with no paper showing through at any width (the page root's `overflow-x-clip` absorbs the rotated band's horizontal overrun).
 - Fixed 3px rainbow bar tracks scroll with a soft spring and a white comet head at the leading edge.
+
+### 3D product studio
+- `Product3DStudio` (dark ink section after the catalogue) + `GlbViewer` (Canvas, `src/three/`): the Three.js chunk is dynamically imported only when the section nears the viewport (`IntersectionObserver`, `rootMargin: 400px`) and the viewer auto-opens — it must never enter the initial bundle or `index.html` preloads. Default model is the wiring harness; catalogue order follows `src/lib/models3d.ts` (9 catalogue matches linked to product dialogs, Coax BNC = Speciality, EV charger = Concept model, labelled in-rail and in-panel).
+- Models live in `public/models/*.glb`, meshopt-compressed via `@gltf-transform/cli` (dedup → weld → quantize → meshopt; 47 MB → 15.8 MB; part names/materials preserved — never `optimize`, which joins parts). Viewer loads via drei `useGLTF(url, false, true)` (meshopt decoder on, Draco off), auto-normalizes scale/centre/floor per model, and frames the camera from the normalized model height.
+- Interactions: drag orbit + scroll/pinch zoom (damped, pan disabled), auto-rotate (off under reduced motion), up to 5 numbered hotspots (DOM markers projected per-frame — no drei `Html`, avoiding extra React roots) plus click-any-part picking with electric-blue emissive highlight, exploded-view slider (parts travel along centroid directions), finish colourways (non-metal materials tinted; Original restores), wireframe toggle, Iso/Front/Top camera presets + reset, and Ink/Studio/Electric backdrops behind the transparent canvas. Panels keep the glass/aurora language; "View specs" opens the mapped catalogue dialog.
 
 ### CTA band, FAQ, Footer
 - CTA band: photo background with dark left-to-right gradient, rainbow top hairline, `WireTrace` current lines, rotating `RotatingBadge` seal (`CUSTOM CORDS · HARNESSES · PVC CABLES ·`, desktop), sun primary CTA (`btn-shine`), gradient headline highlight, sun icons, outline phone button.
