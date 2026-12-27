@@ -286,7 +286,7 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 - 8 cards, each with a distinct bright gradient icon tile (electric→aqua, sun→tangerine, grape→electric, aqua→teal, tangerine→magenta, electric-deep→grape, teal→aqua, magenta→grape) that rotates `-6deg` and scales on hover, inside `SpotlightCard` for a soft light radar spot.
 
 ### Marquee & scroll progress
-- Single tilted ink band (`#070b18`, `rotate-[0.75deg]`, `scale-[1.04]`) drifting right with teal dot separators, a teal→sun top hairline and matching `#070b18` edge fades; `marquee-track-reverse` runs a 46s linear loop and pauses on hover. The list is repeated four times so the `-50%` loop stays seamless on ultrawide screens. The wrapper carries `overflow-hidden` so the rotated track never causes horizontal scroll.
+- Single tilted ink band (`#070b18`, `rotate-[0.75deg]`, `scale-[1.04]`) drifting right with teal dot separators, a teal→sun top hairline and matching `#070b18` edge fades; `marquee-track-reverse` runs a 46s linear loop and pauses on hover. The list is repeated four times so the `-50%` loop stays seamless on ultrawide screens. The wrapper carries an ink `#070b18` background and `-mt-4` overlap so the strip sits flush against the hero film's bottom edge with no paper showing through at any width (the page root's `overflow-x-clip` absorbs the rotated band's horizontal overrun).
 - Fixed 3px rainbow bar tracks scroll with a soft spring and a white comet head at the leading edge.
 
 ### CTA band, FAQ, Footer

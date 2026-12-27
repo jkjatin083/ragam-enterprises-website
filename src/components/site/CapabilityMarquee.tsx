@@ -19,9 +19,11 @@ export function CapabilityMarquee() {
   return (
     <section
       aria-label="Ragam product capabilities"
-      className="relative z-10 -mt-2 -mb-2 overflow-hidden py-3"
+      className="relative z-20 -mt-4 -mb-2 bg-[#070b18] py-3"
     >
-      {/* Single ink band drifting right with teal dot separators */}
+      {/* Single ink band drifting right with teal dot separators. The ink
+          wrapper overlaps the hero's bottom edge so the tilted band sits
+          flush against the film with no paper showing through. */}
       <div className="relative rotate-[0.75deg] scale-[1.04] overflow-hidden bg-[#070b18] py-3.5 text-white shadow-[0_24px_54px_-28px_rgba(7,11,24,0.85)]">
         <span
           aria-hidden="true"
