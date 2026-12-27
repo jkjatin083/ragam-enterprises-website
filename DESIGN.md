@@ -28,7 +28,7 @@ colors:
   line: "#ded8cd"
   card: "#ffffff"
   ink-muted: "#646977"
-  # Bright energy accents (UKB-inspired, used as accents — never full backgrounds except marquee)
+  # Bright energy accents (UKB-inspired, used as accents — never full backgrounds)
   electric: "#1668ff"
   electric-deep: "#0c47c7"
   aqua: "#00b8c9"
@@ -131,13 +131,13 @@ motion:
   hover-lift: "translateY(-6px) on product cards; -4px to -6px on interactive cards"
   hero-film: "full-bleed 8 s muted looping process film (1920×1080, 24 fps) behind centered copy, brightness 1.2, subtle pointer parallax; pauses when scrolled out of view"
   hero-particles: "lightweight canvas constellation drifting on the open sides of the hero, pointer-linked and paused off-screen"
-  marquee: "tilted dual-row band — bright gradient row drifting left + ink row drifting right, 38s each; pauses on hover"
+  marquee: "single tilted ink band (#070b18) drifting right, 46s linear loop; pauses on hover"
   scroll-progress: "3px rainbow bar fixed top, spring scaleX, with a comet head"
   timeline: "scroll-linked scaleY spring line in Quality & Process (electric→aqua→tangerine) with a travelling pulse dot at the progress head"
   counters: "Hero stats count from 0 in 1.35s ease-out when in view"
   image-swap: "Configurator base image fades/scales in (0.5s); spec code slides up on change (0.25s)"
   ambient-graphics: "travelling current traces (WireTrace), rotating circular text badges, spotlight cards that track the pointer, drifting aurora blobs, animated section-label pulse and gradient text shimmer"
-  reduced-motion: "MotionConfig reducedMotion='user' + CSS @media disables marquee/float/pulse/spin/aurora/current/marquee-reverse/sheen/scroll-dot; Reveal renders statically; hero swaps the film for its poster frame and drops the particle canvas"
+  reduced-motion: "MotionConfig reducedMotion='user' + CSS @media disables marquee/float/pulse/spin/aurora/current/sheen/scroll-dot; Reveal renders statically; hero swaps the film for its poster frame and drops the particle canvas"
 ---
 
 # Ragam Enterprises — Design System
@@ -162,7 +162,7 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 | Order | Section | Surface | Purpose |
 | --- | --- | --- | --- |
 | 1 | Header + Hero | Floating off-white glass pill over full-bleed process film (`ragam-hero-8s.mp4`) under a light radial ink scrim, `#050915` fallback | Cinematic first impression, centered copy over visible film |
-| 2 | Capability marquee | **Bright gradient band** (electric deep → electric → aqua → teal) | Burst of UKB-style colour + product keywords |
+| 2 | Capability marquee | **Ink band** (`#070b18`) with teal-dot product keywords | Dark grounding strip between hero film and paper catalogue |
 | 3 | Product catalogue | Warm paper (`#f5f2ec`), white cards | Calm, scannable browsing of 22 products |
 | 4 | Capabilities bento | Ink (`#0b1020`) | Material story — cable rack, conductor, PVC batches, pillars |
 | 5 | Story / About | Paper | Credibility facts grid + real harness photograph |
@@ -173,7 +173,7 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 | 10 | CTA band | Dark photo (`neon-plug.webp`) with rainbow top line | High-contrast conversion moment |
 | 11 | Footer | Deep navy (`#070a15`) with rainbow hairline | Utility close |
 
-**Rule:** bright multi-colour gradients never fill large text sections. They live on: the marquee band, the 3px scroll-progress bar, 1–5px hairlines, icon tiles, category badges, buttons, and glow halos.
+**Rule:** bright multi-colour gradients never fill large text sections. They live on: the 3px scroll-progress bar, 1–5px hairlines, icon tiles, category badges, buttons, and glow halos.
 
 ## 3. Colour System
 
@@ -199,7 +199,7 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 | `electric` | `#1668ff` | Primary CTA gradient start, Power Cords category, focus/timeline, links on light |
 | `electric-deep` | `#0c47c7` | Gradient anchor, link hover on light |
 | `aqua` | `#00b8c9` | CTA gradient end, timeline mid, icon tiles, spec reference code |
-| `sun` | `#ffd23f` | Conversion CTA (Request a quote), GST pill, status dots, marquee diamonds, Wiring Harness badge |
+| `sun` | `#ffd23f` | Conversion CTA (Request a quote), GST pill, status dots, hero scroll-cue dot, Wiring Harness badge |
 | `tangerine` | `#ff7a1a` | Wiring Harness dot/accents, icon tiles, timeline end |
 | `magenta` | `#ff4d8d` | Rainbow hairlines, icon tiles, badges gradients |
 | `grape` | `#6d4aff` | Wires & Cables category, icon tiles, header capture dot |
@@ -218,7 +218,6 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 - `.text-gradient-bright` — `#2bd4c8 → #3fc6ff → #ffe066` clipped text. **Dark surfaces only.**
 - `.text-gradient-electric` — `#1668ff → #0c8fa8 → #0a6b66` clipped text. **Light surfaces only** (keeps contrast on paper).
 - `.bg-rainbow-line` — `electric → #00c2b2 → sun → tangerine → magenta` (3–4px hairlines, scroll progress, footer top).
-- `.bg-bright-marquee` — deep electric → electric → aqua → teal band.
 - `.animated-underline` — gradient underline scaling from left on nav hover / `aria-expanded="true"`.
 - `.product-media` — warm radial studio backdrop + bottom inner shadow for blended Ragam product photos.
 
@@ -287,7 +286,7 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 - 8 cards, each with a distinct bright gradient icon tile (electric→aqua, sun→tangerine, grape→electric, aqua→teal, tangerine→magenta, electric-deep→grape, teal→aqua, magenta→grape) that rotates `-6deg` and scales on hover, inside `SpotlightCard` for a soft light radar spot.
 
 ### Marquee & scroll progress
-- Tilted dual-row band: bright gradient row (`bg-bright-marquee`, `-rotate-[0.9deg]`) drifting left with sun diamond separators, and an ink row (`#070b18`, `rotate-[0.75deg]`) drifting right with teal dots; both rows 38s linear loop, edge fades matching each row, pause on hover. The wrapper carries `overflow-hidden` so the rotated tracks never cause horizontal scroll.
+- Single tilted ink band (`#070b18`, `rotate-[0.75deg]`, `scale-[1.04]`) drifting right with teal dot separators, a teal→sun top hairline and matching `#070b18` edge fades; `marquee-track-reverse` runs a 46s linear loop and pauses on hover. The list is repeated four times so the `-50%` loop stays seamless on ultrawide screens. The wrapper carries `overflow-hidden` so the rotated track never causes horizontal scroll.
 - Fixed 3px rainbow bar tracks scroll with a soft spring and a white comet head at the leading edge.
 
 ### CTA band, FAQ, Footer
@@ -303,11 +302,11 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 All animation is purposeful and restrained to reinforce the engineering story:
 
 - **Entrances:** `Reveal` fades/slides content 28px over `0.8s` with `[0.16, 1, 0.3, 1]` (optional `scale`); hero content staggers in at `0.08s`; hero stat numbers count up in `1.35s`; `SectionLabel` carries a pulsing status dot.
-- **Ambient:** the hero process film loops (8.0 s, silent, 120 BPM cut rhythm) with subtle pointer parallax and pauses via `IntersectionObserver` when the hero leaves the viewport; `HeroParticles` drifts and links on the open sides (paused off-screen, unmounted for reduced motion); dual-row marquee loops in opposite directions; pulse rings on hero badge / footage chip; gradient hero text shimmers (`text-gradient-animate`); aurora blobs drift; `WireTrace` current pulses travel along circuit paths; circular `RotatingBadge` seals rotate.
+- **Ambient:** the hero process film loops (8.0 s, silent, 120 BPM cut rhythm) with subtle pointer parallax and pauses via `IntersectionObserver` when the hero leaves the viewport; `HeroParticles` drifts and links on the open sides (paused off-screen, unmounted for reduced motion); the ink capability band drifts right; pulse rings on hero badge / footage chip; gradient hero text shimmers (`text-gradient-animate`); aurora blobs drift; `WireTrace` current pulses travel along circuit paths; circular `RotatingBadge` seals rotate.
 - **Hover:** cards lift, images zoom, category shadows tint, icon tiles rotate, buttons lift and arrow icons nudge, `btn-shine` sweeps a highlight, product cards pass a `card-sheen` glint, `SpotlightCard` tracks the pointer with a soft radial glow, nav links slide an active pill.
 - **Scroll-linked:** rainbow progress bar + comet head; process timeline fill + travelling pulse dot; header capsule tightens `70px → 60px`; scroll-spy moves the nav pill.
 - **State changes:** category filtering reflows with layout + stagger; configurator image crossfades and spec code re-enters on every change; command palette and sheets use Radix transitions.
-- **Reduced motion:** `MotionConfig reducedMotion="user"` disables transform animations for users who prefer reduced motion; CSS `@media (prefers-reduced-motion: reduce)` kills marquee, reverse marquee, float, pulse, orbit, aurora, current flow, shimmer, sheen, scroll-dot and smooth scroll; the hero renders the static poster frame instead of the video and no particle canvas. Never rely on motion alone to communicate state.
+- **Reduced motion:** `MotionConfig reducedMotion="user"` disables transform animations for users who prefer reduced motion; CSS `@media (prefers-reduced-motion: reduce)` kills the marquee, float, pulse, orbit, aurora, current flow, shimmer, sheen, scroll-dot and smooth scroll; the hero renders the static poster frame instead of the video and no particle canvas. Never rely on motion alone to communicate state.
 
 ## 8. Photography
 
