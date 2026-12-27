@@ -65,7 +65,8 @@ Dev-only 3D studio: `http://127.0.0.1:5173/?studio=1`.
 ├─ CREDITS.md                    Photography credits & usage
 ├─ public/
 │  ├─ images/products/           Product card WebPs (2400×1800 + 800×600 -sm)
-│  ├─ images/real/               Hero + section photography WebPs
+│  ├─ images/real/               Section photography WebPs
+│  ├─ video/                     Silent 8 s hero process film + poster frame
 │  ├─ favicon.svg, android-chrome-*.png, apple-touch-icon.png
 │  ├─ og-cover.jpg               Social share cover (1200×630)
 │  ├─ robots.txt, sitemap.xml, site.webmanifest
@@ -88,7 +89,7 @@ Dev-only 3D studio: `http://127.0.0.1:5173/?studio=1`.
 
 ## Page sections
 
-1. **Hero** — dark navy canvas, real copper / PVC / wire-bundle collage, count-up stats (`40+ yrs`, `36 products`, `15 yrs`), gradient CTAs.
+1. **Hero** — full-bleed 8 s silent process film (copper → drawing → extrusion → stripping → crimping → moulding → finished coil) behind an ink scrim, count-up stats (`40+ yrs`, `36 products`, `15 yrs`), gradient CTAs. Reduced-motion visitors get the poster frame.
 2. **Capability marquee** — bright electric → aqua band with product keywords.
 3. **Product range (`#products`)** — search + category filters, 22 category-coded product cards, spec dialogs, add-to-enquiry.
 4. **Capabilities (`#capabilities`)** — dark bento: production rack, bright annealed copper, PVC batches, four manufacturing pillars (grommets, strain relief, testing & packing, wire bundles & looms).
@@ -127,13 +128,13 @@ npm.cmd run images
 
 This runs `scripts/process-images.mjs`, which crops, colour-grades, sharpens and encodes:
 - `public/images/products/<slug>.webp` (2400×1800) and `<slug>-sm.webp` (800×600)
-- `public/images/real/*.webp` for hero/section use
+- `public/images/real/*.webp` for section use
 
 Three product cards use Ragam Enterprises' own IndiaMART photos (`blend: true`) — these are composited on a warm studio gradient with `mix-blend-multiply` and must stay `object-contain`. See [`CREDITS.md`](./CREDITS.md) for the full source list, and use the **Image credits** dialog in the footer for the in-site record.
 
 ## SEO & metadata
 
-- `index.html` holds title, description, keywords, canonical, Open Graph/Twitter tags, theme colour, geo tags, LCP preload (`images/real/copper-coils.webp`) and four JSON-LD blocks (Organization + LocalBusiness, WebSite, ItemList of 22 Products, FAQPage).
+- `index.html` holds title, description, keywords, canonical, Open Graph/Twitter tags, theme colour, geo tags, LCP preload (`video/ragam-hero-poster.jpg`) and four JSON-LD blocks (Organization + LocalBusiness, WebSite, ItemList of 22 Products, FAQPage).
 - `public/robots.txt` allows all crawlers and points to the sitemap.
 - `public/sitemap.xml` lists the canonical URL with `lastmod`, `changefreq`, `priority` and four image entries.
 - `public/og-cover.jpg` (1200×630) is regenerated from the live hero at 1440×756 DPR 2 and cropped with Sharp.

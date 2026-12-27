@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { motion, useReducedMotion, type Variants } from 'motion/react'
 import { ArrowRight, MapPin, ScrollText, ShieldCheck, Sparkles } from 'lucide-react'
 
@@ -10,6 +11,9 @@ const STATS = [
   { value: 36, suffix: '', unit: '', label: 'Products listed on IndiaMART' },
   { value: 15, suffix: '', unit: 'yrs', label: 'On IndiaMART since 2011' },
 ]
+
+const HERO_VIDEO = assetUrl('video/ragam-hero-8s.mp4')
+const HERO_POSTER = assetUrl('video/ragam-hero-poster.jpg')
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
@@ -25,29 +29,73 @@ const fadeUp: Variants = {
 
 export function Hero() {
   const reduce = useReducedMotion()
+  const sectionRef = useRef<HTMLElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  // Pause the film when the hero scrolls out of view so it isn't burning cycles
+  // further down the page. Reduced-motion visitors get the static poster instead.
+  useEffect(() => {
+    const section = sectionRef.current
+    const video = videoRef.current
+    if (reduce || !section || !video) return
+
+    video.muted = true
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          void video.play().catch(() => {})
+        } else {
+          video.pause()
+        }
+      },
+      { threshold: 0.05 },
+    )
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [reduce])
 
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="hero-vignette relative flex min-h-[calc(100svh-118px)] items-center overflow-hidden text-white"
+      className="hero-vignette relative flex min-h-[calc(100svh-118px)] items-center overflow-hidden bg-[#050915] text-white"
       aria-labelledby="hero-heading"
     >
-      {/* background layers */}
-      <div className="pointer-events-none absolute inset-0 grid-lines" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute -top-40 -left-40 size-[560px] rounded-full bg-[radial-gradient(circle,rgba(22,104,255,0.24),transparent_65%)] blur-2xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute top-1/3 -right-56 size-[680px] rounded-full bg-[radial-gradient(circle,rgba(0,168,201,0.22),transparent_65%)] blur-3xl"
-        aria-hidden="true"
-      />
-      <div className="noise-overlay pointer-events-none absolute inset-0" aria-hidden="true" />
+      {/* Full-bleed process film behind the copy */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        {reduce ? (
+          <img
+            src={HERO_POSTER}
+            alt=""
+            width={1920}
+            height={1080}
+            className="size-full object-cover brightness-[1.06] saturate-[1.05]"
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            className="size-full object-cover brightness-[1.06] saturate-[1.05]"
+            src={HERO_VIDEO}
+            poster={HERO_POSTER}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            tabIndex={-1}
+          />
+        )}
 
-      <div className="container-page relative grid w-full items-center gap-12 py-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10 lg:py-14 xl:gap-14">
+        {/* Legibility scrims: deep ink behind the copy, opening up over the machinery */}
+        <div className="absolute inset-0 bg-[#050915]/82 lg:bg-[linear-gradient(90deg,rgba(5,9,21,0.95)_0%,rgba(5,9,21,0.88)_24%,rgba(5,9,21,0.62)_41%,rgba(5,9,21,0.12)_58%,rgba(5,9,21,0)_76%,rgba(5,9,21,0.14)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,9,21,0.5)_0%,rgba(5,9,21,0.06)_16%,rgba(5,9,21,0)_50%,rgba(5,9,21,0.52)_100%)]" />
+        <div className="noise-overlay absolute inset-0" />
+      </div>
+
+      <div className="container-page relative z-10 w-full py-12 lg:py-14">
         {/* Copy */}
         <motion.div
-          className="relative z-10 max-w-2xl"
+          className="relative max-w-2xl"
           variants={container}
           initial={reduce ? false : 'hidden'}
           animate="show"
@@ -156,116 +204,15 @@ export function Hero() {
             ))}
           </motion.dl>
         </motion.div>
+      </div>
 
-        {/* Real photography collage */}
-        <motion.div
-          className="relative z-10"
-          initial={reduce ? false : { opacity: 0, y: 30, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.85, delay: 0.16, ease: EASE }}
-        >
-          <div className="relative mx-auto h-[450px] w-full max-w-[680px] sm:h-[540px] lg:mx-0 lg:h-[620px] lg:max-w-none xl:max-w-[780px]">
-            {/* Colour glow behind the photography */}
-            <div
-              className="pointer-events-none absolute top-[4%] right-[-5%] h-[66%] w-[80%] rounded-[3rem] bg-[conic-gradient(from_140deg,#1668ff,#00b8c9,#ffd23f,#ff7a1a,#6d4aff,#1668ff)] opacity-30 blur-3xl"
-              aria-hidden="true"
-            />
-
-            {/* Main copper photography */}
-            <div className="group absolute top-0 right-0 h-[62%] w-[85%] overflow-hidden rounded-[2rem] border border-white/15 bg-[#151019] shadow-[0_44px_100px_-38px_rgba(0,0,0,0.9)]">
-              <img
-                src={assetUrl('images/real/copper-coils.webp')}
-                alt="Bright annealed copper wire coils — close-up of copper conductors used in Ragam power cords"
-                width={2000}
-                height={1250}
-                fetchPriority="high"
-                decoding="async"
-                className="size-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
-              />
-              <span
-                className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-copper via-sun to-teal-bright opacity-85"
-                aria-hidden="true"
-              />
-              <span className="absolute top-4 right-4 rounded-full border border-white/25 bg-black/45 px-3 py-1.5 font-mono text-[0.58rem] font-semibold tracking-[0.13em] text-white uppercase backdrop-blur sm:top-5 sm:right-5">
-                Cu · Bright annealed copper
-              </span>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050915]/95 via-[#050915]/30 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 pr-5 pb-6 pl-[42%] sm:pr-6 sm:pb-7">
-                <p className="eyebrow text-[0.56rem] text-sun sm:text-[0.58rem]">Copper wires</p>
-                <p className="mt-1 font-display text-[0.95rem] leading-tight font-semibold tracking-[-0.025em] text-white sm:text-[1.3rem]">
-                  Pure copper, drawn for the long run.
-                </p>
-              </div>
-            </div>
-
-            {/* Experience badge */}
-            <div
-              className="float-soft absolute top-[5%] left-0 z-20 w-[34%] max-w-[158px] min-w-[124px] rounded-[1.5rem] border border-white/12 bg-[#0b1226]/88 p-3.5 shadow-[0_28px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-5"
-              style={{ animationDelay: '0.8s' }}
-            >
-              <p className="font-display text-[2rem] leading-none font-semibold tracking-[-0.05em] text-white sm:text-[2.4rem]">
-                40<span className="text-gradient-bright">+</span>
-              </p>
-              <p className="mt-2 text-[0.68rem] leading-snug text-white/58">
-                years of cord-making, since 1983
-              </p>
-              <div className="mt-3 inline-flex items-center gap-1 rounded-full border border-sun/30 bg-sun/10 px-2 py-1 text-[0.56rem] font-semibold whitespace-nowrap text-sun sm:gap-1.5 sm:px-2.5 sm:text-[0.6rem]">
-                <span className="size-1.5 rounded-full bg-sun" />
-                GST verified
-              </div>
-            </div>
-
-            {/* PVC batches tile */}
-            <div
-              className="float-soft group absolute bottom-0 left-0 z-20 h-[42%] w-[47%] overflow-hidden rounded-[1.7rem] border-[5px] border-[#090e1f] bg-ink shadow-[0_34px_70px_-26px_rgba(0,0,0,0.95)]"
-              style={{ animationDelay: '1.6s' }}
-            >
-              <img
-                src={assetUrl('images/real/pvc-granules.webp')}
-                alt="Teal PVC granules and polymer pellets used for cable insulation and sheathing compounds"
-                width={1600}
-                height={1200}
-                loading="eager"
-                decoding="async"
-                className="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050915]/95 via-[#050915]/15 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4">
-                <p className="eyebrow text-[0.56rem] text-teal-bright">PVC batches</p>
-                <p className="mt-1 font-display text-[0.95rem] leading-tight font-semibold tracking-[-0.02em] text-white">
-                  Insulation compounds, batch by batch
-                </p>
-              </div>
-            </div>
-
-            {/* Wire bundles tile */}
-            <div
-              className="float-soft group absolute right-0 bottom-0 z-20 h-[40%] w-[50%] overflow-hidden rounded-[1.7rem] border-[5px] border-[#090e1f] bg-ink shadow-[0_34px_70px_-26px_rgba(0,0,0,0.95)]"
-              style={{ animationDelay: '2.4s' }}
-            >
-              <img
-                src={assetUrl('images/real/wire-bundles.webp')}
-                alt="Colour-coded wire bundles terminated into a panel — representative wire harness assembly"
-                width={1600}
-                height={1200}
-                loading="eager"
-                decoding="async"
-                className="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050915]/95 via-[#050915]/20 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4">
-                <p className="eyebrow text-[0.56rem] text-copper-light">Wire bundles</p>
-                <p className="mt-1 font-display text-[0.95rem] leading-tight font-semibold tracking-[-0.02em] text-white">
-                  Cut, crimped & bundled to spec
-                </p>
-              </div>
-            </div>
-          </div>
-          <p className="mt-5 text-center text-[0.7rem] leading-relaxed text-white/38 lg:text-left">
-            Copper, PVC & wire-bundle photography via Pexels (representative imagery). Ragam
-            product photographs appear throughout the catalogue below.
-          </p>
-        </motion.div>
+      {/* Quiet disclosure that the film is representative process footage */}
+      <div className="pointer-events-none absolute right-8 bottom-6 z-10 hidden items-center gap-2 rounded-full border border-white/12 bg-black/35 px-3 py-1.5 font-mono text-[0.58rem] font-semibold tracking-[0.14em] text-white/62 uppercase backdrop-blur-md lg:inline-flex">
+        <span className="relative flex size-2 items-center justify-center">
+          <span className="pulse-ring absolute inline-flex size-2 rounded-full bg-sun/60" />
+          <span className="relative inline-flex size-1 rounded-full bg-sun" />
+        </span>
+        Process film · representative footage
       </div>
     </section>
   )

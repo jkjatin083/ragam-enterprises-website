@@ -190,6 +190,21 @@ function CreditsDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o
 
           <section>
             <h3 className="font-display text-base font-semibold tracking-[-0.02em] text-ink">
+              Homepage process film
+            </h3>
+            <p className="mt-1.5">
+              The 8-second hero loop is an original edit, colour grade and re-frame of
+              representative cable-manufacturing footage — copper drawing, extrusion, cutting,
+              crimping and moulding. It is representative process imagery and does not depict
+              Ragam Enterprises’ own plant, staff or finished products. Visitors who prefer
+              reduced motion see the film’s poster frame instead.
+            </p>
+          </section>
+
+          <Separator />
+
+          <section>
+            <h3 className="font-display text-base font-semibold tracking-[-0.02em] text-ink">
               Pexels — free to use under the Pexels License
             </h3>
             <ul className="mt-2 flex flex-col gap-1.5">

@@ -4,7 +4,11 @@ This site uses a mix of Ragam Enterprises' own catalogue photography, Pexels lic
 
 The same record is available in the site UI via **Footer → Image credits**.
 
-## 1. Ragam Enterprises product photographs (own catalogue)
+## 1. Hero process film
+
+`public/video/ragam-hero-8s.mp4` (1920×1080, 24 fps, 8.0 s, H.264, silent) and its poster `public/video/ragam-hero-poster.jpg` are an original edit, re-frame and colour grade assembled from representative cable-manufacturing footage: copper drawing, wire extrusion, roller stripping/cutting, terminal crimping and injection moulding. All source audio, third-party logos and baked captions were removed. The film is **representative process footage** — it does not depict Ragam Enterprises' own plant, staff or finished products. Reduced-motion visitors are shown the poster frame instead of the looping video.
+
+## 2. Ragam Enterprises product photographs (own catalogue)
 
 Source: Ragam Enterprises' IndiaMART catalogue. Upscaled with Lanczos3, lightly sharpened, colour-graded and composited on a warm studio background.
 
@@ -14,7 +18,7 @@ Source: Ragam Enterprises' IndiaMART catalogue. Upscaled with Lanczos3, lightly 
 | `images/products/computer-cords.webp` (+ `-sm`) | Computer Cords card |
 | `images/products/multi-color-wire-harness-assembly.webp` (+ `-sm`) | Multi-color Wire Harness Assembly card and About section showcase |
 
-## 2. Pexels photography — Pexels License (free to use)
+## 3. Pexels photography — Pexels License (free to use)
 
 Source pattern: `https://www.pexels.com/photo/<id>/`
 
@@ -35,7 +39,7 @@ Source pattern: `https://www.pexels.com/photo/<id>/`
 
 Pexels License summary: free to use, no attribution required (credit given here voluntarily), modification permitted; not to be sold unaltered or used to imply endorsement by people or brands depicted.
 
-## 3. Wikimedia Commons
+## 4. Wikimedia Commons
 
 All Wikimedia photos below are representative product photography of each cable type (not Ragam Enterprises products). Source files were cropped, resized and optimised for the product cards.
 
@@ -57,17 +61,17 @@ All Wikimedia photos below are representative product photography of each cable 
 
 Modifications: cropped to 4:3, resized to 2400×1800 (and 800×600 `-sm`), mild brightness/sharpening adjustments, re-encoded as WebP. The SATA-cable.jpg source (750×500) was upscaled with Lanczos3 and lightly sharpened. CC BY / CC BY-SA items remain under their original licences; attribution is provided here, in the site's Image credits dialog, and in the repository history.
 
-## 4. New items added from the IndiaMART category page
+## 5. New items added from the IndiaMART category page
 
 The product range additions (Power Supply Cords, Extension Cords, DC Power Cords, Harness Cords, Connector Cables, HDMI Cables, SATA Cables, VGA Cables, USB Adapter Cables, RCA Cables, Auxiliary Cables, Microphone Cables and ESD Grounding Cords) were selected from the cable and power groups listed on IndiaMART's [Computer PCI Cards, Cables, Adapters and IO Modules exporters directory](https://dir.indiamart.com/indianexporters/pci-cards-adapters.html): Computer Cables, Power Cords, AV Cables and USB Converters. Non-cable groups on that page (motherboards, USB dongles/hubs, server processors, SCSI connectors) were intentionally excluded. Product descriptions and specs are indicative and follow Ragam's made-to-order manufacturing language; confirm details with Ragam before ordering.
 
-## 5. Brand & vector assets
+## 6. Brand & vector assets
 
 - Ragam Enterprises logo mark (vector) was recreated from the company's supplied logo geometry for crisp rendering at all sizes (`src/lib/logo-data.ts`, `Logo.tsx`, `favicon.svg`, PWA icons).
 - The dev-only 3D cord models and 3D brand mark in `src/three/` are original procedural renders created for this project and are not part of the production homepage imagery.
 - Product names, catalogue copy and company facts are derived from Ragam Enterprises' IndiaMART storefront and catalogue pages, the provided IndiaMART category page, and Ragam's existing internal ERP records.
 
-## 6. Source files
+## 7. Source files
 
 Originals used by `scripts/process-images.mjs` live in `assets-source/` (outside `public/`). Stock source files are kept under their download names (e.g. `assets-source/stock/pexels-11133641.jpg`, `assets-source/stock/commons-hdmi-cable.jpg`).
 
@@ -79,11 +83,11 @@ To add or swap an image:
 4. Update the Pexels/Wikimedia list in `src/components/site/Footer.tsx` **and** this file.
 5. Update alt text in the consuming component and any affected “representative image” labels.
 
-## 7. Fonts
+## 8. Fonts
 
 - **Sora**, **Manrope**, **JetBrains Mono** — self-hosted via `@fontsource-variable/*`, SIL Open Font License 1.1.
 
-## 8. Inspiration
+## 9. Inspiration
 
 - [UKB Electronics — Electronics Products](https://ukbelectronics.com/electronics-products/) — referenced for bright colour energy and component motion ideas only. No imagery, logo, copy or code was copied.
 - [SpaceX](https://www.spacex.com/) via the awesome-design-md style library — referenced for photography-first layout principles.

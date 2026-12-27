@@ -28,7 +28,8 @@ Guidance for AI coding agents working in this repository.
 
 ```
 index.html                     SEO meta, Open Graph, JSON-LD, LCP preload, noscript
-public/                        favicon/PWA icons, og-cover.jpg, robots.txt, sitemap.xml, images/
+public/                        favicon/PWA icons, og-cover.jpg, robots.txt, sitemap.xml, images/, video/
+  video/                       Hero process film (ragam-hero-8s.mp4, 8 s silent loop) + poster
   images/products/             WebP product cards (2400×1800 + 800×600 -sm)
   images/real/                 WebP hero/section photography
 assets-source/                 Original source photography (NOT deployed) + stock/ originals

@@ -129,19 +129,19 @@ motion:
   easing: "cubic-bezier(0.16, 1, 0.3, 1)"
   reveal: "opacity 0→1 + translateY 26px, 0.7s, stagger 0.045–0.08s"
   hover-lift: "translateY(-6px) on product cards; -4px to -6px on interactive cards"
-  float: "hero collage tiles float 5px on 7s ease-in-out loop with staggered delays"
+  hero-film: "full-bleed 8 s muted looping process film (1920×1080, 24 fps) behind the copy; pauses when scrolled out of view"
   marquee: "38s linear infinite blue→aqua band; pauses on hover"
   scroll-progress: "3px rainbow bar fixed top, spring scaleX"
   timeline: "scroll-linked scaleY spring line in Quality & Process (electric→aqua→tangerine)"
   counters: "Hero stats count from 0 in 1.35s ease-out when in view"
   image-swap: "Configurator base image fades/scales in (0.5s); spec code slides up on change (0.25s)"
-  reduced-motion: "MotionConfig reducedMotion='user' + CSS @media disables marquee/float/pulse; Reveal renders statically"
+  reduced-motion: "MotionConfig reducedMotion='user' + CSS @media disables marquee/float/pulse; Reveal renders statically; hero swaps the film for its poster frame"
 ---
 
 # Ragam Enterprises — Design System
 
 > **Direction:** _SpaceX-inspired photography-first industrial canvas × UKB Electronics bright energy × Ragam teal / navy / copper DNA._
-> Real components (copper, PVC granules, wire bundles, cable reels, moulded plugs) are the hero. Colour and motion are applied with intent so the page feels engineered, not decorated.
+> Real components and processes (copper, drawing, extrusion, stripping, crimping, moulding, PVC granules, cable reels, moulded plugs) are the hero. Colour and motion are applied with intent so the page feels engineered, not decorated.
 
 ## 1. Creative North Star
 
@@ -159,7 +159,7 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 
 | Order | Section | Surface | Purpose |
 | --- | --- | --- | --- |
-| 1 | Header + Hero | Ink navy (`#090d1c → #0b1124`), grid lines, radial electric + aqua glows | Cinematic first impression, real-photo collage |
+| 1 | Header + Hero | Full-bleed process film (`ragam-hero-8s.mp4`) under an ink scrim, `#050915` fallback | Cinematic first impression, film with copy overlay |
 | 2 | Capability marquee | **Bright gradient band** (electric deep → electric → aqua → teal) | Burst of UKB-style colour + product keywords |
 | 3 | Product catalogue | Warm paper (`#f5f2ec`), white cards | Calm, scannable browsing of 22 products |
 | 4 | Capabilities bento | Ink (`#0b1020`) | Material story — cable rack, conductor, PVC batches, pillars |
@@ -233,7 +233,7 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 - Inner text blocks may use local max-widths (`max-w-xl`–`max-w-3xl`) for readable line lengths.
 - Section rhythm: `py-20` mobile → `py-24/py-28` desktop; inner grid gaps `1rem–1.5rem`.
 - Header heights: top `82px`, scrolled `68px`. The sticky menubar is **always off-white** (`bg-paper/92` + blur, dark logo and ink text) — at the top of the page it sits directly under the thin dark utility strip, and on scroll it only tightens and gains a soft hairline shadow. It never flips to a dark bar over the hero. Desktop nav appears at `xl+` with `text-base font-semibold` links; mobile uses a full-height left sheet.
-- Z-index map: scroll progress `z-[70]`, header/utility `z-40`, hero collage tiles `z-10`/`z-20`, overlays/dialogs from Radix.
+- Z-index map: scroll progress `z-[70]`, header/utility `z-40`, hero film + scrims `z-0`, hero copy and footage chip `z-10`, overlays/dialogs from Radix.
 
 ## 6. Component Blueprint
 
@@ -290,26 +290,27 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 
 All animation is purposeful and restrained to reinforce the engineering story:
 
-- **Entrances:** `Reveal` fades/slides content 26px over `0.7s` with `[0.16, 1, 0.3, 1]`; hero text staggers in at `0.075s`; hero collage scales from `0.97`; hero stat numbers count up in `1.35s`.
-- **Ambient:** hero collage tiles float `±5px` on a 7s loop with staggered delays (`0.8s / 1.6s / 2.4s`); marquee loops continuously; pulse ring on the hero badge.
+- **Entrances:** `Reveal` fades/slides content 26px over `0.7s` with `[0.16, 1, 0.3, 1]`; hero text staggers in at `0.075s`; hero stat numbers count up in `1.35s`.
+- **Ambient:** the hero process film loops (8.0 s, silent, 120 BPM cut rhythm) and pauses via `IntersectionObserver` when the hero leaves the viewport; marquee loops continuously; pulse ring on the hero badge and footage chip.
 - **Hover:** cards lift, images zoom, category shadows tint, icon tiles rotate, buttons lift and arrow icons nudge, nav underlines scale in, product add button scales.
 - **Scroll-linked:** rainbow progress bar; process timeline fill.
 - **State changes:** category filtering reflows with layout + stagger; configurator image crossfades and spec code re-enters on every change; command palette and sheets use Radix transitions.
-- **Reduced motion:** `MotionConfig reducedMotion="user"` disables transform animations for users who prefer reduced motion; CSS `@media (prefers-reduced-motion: reduce)` kills marquee/float/pulse/shimmer and smooth scroll. Never rely on motion alone to communicate state.
+- **Reduced motion:** `MotionConfig reducedMotion="user"` disables transform animations for users who prefer reduced motion; CSS `@media (prefers-reduced-motion: reduce)` kills marquee/float/pulse/shimmer and smooth scroll; the hero renders the static poster frame instead of the video. Never rely on motion alone to communicate state.
 
 ## 8. Photography
 
 - **Product cards (22 total — Power Cords 08, Wiring Harness 04, Wires & Cables 10):** Ragam Enterprises' own IndiaMART photos for 3-Pin Power Cords, Computer Cords and Multi-color Wire Harness Assembly (upscaled + studio-composited); Pexels product photography for 2-Pin, Audio & Video, Plastic, Home Appliances Wiring Harness and Extension Cords; Wikimedia Commons photography (public domain / CC BY / CC BY-SA, credited) for the added cable range — Ribbon, Power Supply, DC Power, Harness Cords, Connector, HDMI, SATA, VGA, USB Adapter, RCA, Auxiliary, Microphone and ESD Grounding Cords. All are WebP, 2400×1800 + 800×600 (`-sm`) responsive variants.
-- **Real section & hero photography (Pexels):** `copper-coils` (hero), `pvc-granules` (hero + capabilities), `wire-bundles` (hero), `cables-rack` (capabilities), `cable-reels` + `cable-reels-outdoor` (quality), `neon-plug` (CTA band).
+- **Hero process film:** `public/video/ragam-hero-8s.mp4` (1920×1080, 24 fps, 8.0 s, H.264, silent) with poster `public/video/ragam-hero-poster.jpg`. Original edit + colour grade of representative wire/cable manufacturing footage — silent, captions and third-party marks removed, 8 s loop. A quiet bottom-right chip reads “Process film · representative footage”.
+- **Real section photography (Pexels):** `pvc-granules` (capabilities), `cables-rack` (capabilities), `cable-reels` + `cable-reels-outdoor` (quality), `neon-plug` (CTA band). `copper-coils` and `wire-bundles` remain in the image library for reuse.
 - **Alt text formula:** `{Subject} — {qualifier} | Ragam Enterprises, New Delhi` for products; descriptive + “representative” disclaimers for stock imagery. Decorative images use `alt=""`.
-- **Disclosure:** every stock/representative image is labelled in-context (“Representative image”, “Ragam product photo”, footer credits, CTA corner tag). The full credit list lives in `Footer.tsx` → Image credits dialog, mirrored in `CREDITS.md`.
+- **Disclosure:** every stock/representative image and film is labelled in-context (“Representative image”, “Ragam product photo”, hero “Process film · representative footage” chip, footer credits, CTA corner tag). The full credit list lives in `Footer.tsx` → Image credits dialog, mirrored in `CREDITS.md`.
 - **Image pipeline:** `node scripts/process-images.mjs` (`npm run images`) rebuilds everything from `assets-source/` into `public/images/{products,real}`. Never edit generated WebPs by hand.
 
 ## 9. Depth & Elevation
 
 - Light cards rest on hairline borders, not heavy shadows; on hover they gain a soft category-tinted glow.
 - Dark surfaces rely on layered radial gradients, `.grid-lines`, and coloured blur halos instead of borders.
-- Hero collage uses deep black shadows (`0 44px 100px -38px rgba(0,0,0,.9)`) and thick (5px) ink borders to physically separate overlapping photos.
+- Hero film sits on `#050915` with layered ink scrims (left-to-right to protect the copy, top/bottom for depth) and a soft-light noise overlay. The right `lg+` side stays open so the machinery reads clearly.
 
 ## 10. Accessibility
 
@@ -341,11 +342,11 @@ All animation is purposeful and restrained to reinforce the engineering story:
 
 ## 12. Responsive Behaviour
 
-- **Mobile (`< 640px`):** single-column hero; collage scales to 450px tall with narrower photo tiles; header shows logo + search + gradient enquiry + menu buttons; product grid 1-up; configurator stacks (builder → spec card → steps); bento tiles stack; footer collapses to single column.
+- **Mobile (`< 640px`):** single-column hero over a darkened film (copy stays legible; footage chip hidden); header shows logo + search + gradient enquiry + menu buttons; product grid 1-up; configurator stacks (builder → spec card → steps); bento tiles stack; footer collapses to single column.
 - **Tablet (`md`):** product grid 2-up; configurator step cards 3-up; industries 2-up.
-- **Desktop (`lg`):** hero 2-column; bento 12-col; configurator 2-col with sticky spec card; industries 4-up; footer 4-col.
-- **Wide (`xl+`):** full nav links visible; product grid 3-up; hero collage max 780px.
-- Hero collage main photo caption is offset `pl-[42%]` so overlapping tiles never cover text; collage tiles use thick ink borders to read clearly on small screens.
+- **Desktop (`lg`):** hero copy sits on the left third of a full-bleed film; bento 12-col; configurator 2-col with sticky spec card; industries 4-up; footer 4-col.
+- **Wide (`xl+`):** full nav links visible; product grid 3-up; hero film opens up across the right half.
+- The hero film fills `min-h-[calc(100svh-118px)]` with `object-cover`; the left scrim stays ≥0.88 ink through the copy column, and the footage chip is desktop-only.
 
 ## 13. Content Voice
 
