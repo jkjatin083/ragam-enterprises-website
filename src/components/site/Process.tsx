@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useScroll, useSpring } from 'motion/react'
+import { motion, useScroll, useSpring, useTransform } from 'motion/react'
 import { ArrowRight, Check, FlaskConical, PackageCheck, ShieldCheck } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
@@ -21,6 +21,7 @@ export function Process() {
     offset: ['start 0.78', 'end 0.62'],
   })
   const lineScale = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
+  const headTop = useTransform(lineScale, (value) => `${Math.min(100, Math.max(0, value * 100))}%`)
 
   return (
     <section
@@ -51,15 +52,20 @@ export function Process() {
           {/* Process timeline */}
           <div>
             <ol ref={timelineRef} className="relative flex flex-col">
-              <span
+              <div
                 aria-hidden="true"
-                className="absolute top-5 bottom-8 left-[21px] w-[2px] rounded-full bg-line/80"
-              />
-              <motion.span
-                aria-hidden="true"
-                className="absolute top-5 bottom-8 left-[21px] w-[2px] origin-top rounded-full bg-gradient-to-b from-electric via-aqua to-tangerine"
-                style={{ scaleY: lineScale }}
-              />
+                className="absolute top-5 bottom-8 left-[21px] w-[2px]"
+              >
+                <span className="absolute inset-0 rounded-full bg-line/80" />
+                <motion.span
+                  className="absolute inset-0 origin-top rounded-full bg-gradient-to-b from-electric via-aqua to-tangerine"
+                  style={{ scaleY: lineScale }}
+                />
+                <motion.span
+                  className="absolute left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-aqua shadow-[0_0_0_4px_rgba(0,184,201,0.18),0_0_18px_rgba(0,184,201,0.9)]"
+                  style={{ top: headTop }}
+                />
+              </div>
               {PROCESS_STEPS.map((step, i) => (
                 <Reveal
                   key={step.step}

@@ -157,6 +157,14 @@ export function Configurator() {
       >
         CUSTOM
       </div>
+      <div
+        className="aurora-drift pointer-events-none absolute -top-24 left-1/3 size-[460px] rounded-full bg-[radial-gradient(circle,rgba(22,104,255,0.1),transparent_65%)] blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="aurora-drift-rev pointer-events-none absolute -right-24 bottom-0 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(0,168,201,0.1),transparent_65%)] blur-3xl"
+        aria-hidden="true"
+      />
       <div className="container-page relative">
         <div className="flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
           <Reveal className="max-w-3xl">

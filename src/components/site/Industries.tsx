@@ -13,6 +13,7 @@ import {
 
 import { INDUSTRIES } from '@/lib/data'
 import { cn } from '@/lib/utils'
+import { SpotlightCard } from './MotionGraphics'
 import { Reveal, SectionLabel } from './Reveal'
 
 const ICONS: Record<string, LucideIcon> = {
@@ -68,25 +69,30 @@ export function Industries() {
               <Reveal
                 key={industry.name}
                 delay={Math.min(i * 0.045, 0.28)}
-                className="group rounded-[1.6rem] border border-line/80 bg-white/65 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-ink/15 hover:bg-white hover:shadow-[0_28px_54px_-34px_rgba(22,104,255,0.4)] sm:p-6"
+                className="h-full"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <span
-                    className={cn(
-                      'inline-flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110',
-                      TILE_TONES[i % TILE_TONES.length],
-                    )}
-                  >
-                    <Icon className="size-5" />
-                  </span>
-                  <span className="font-mono text-[0.62rem] text-muted-foreground/45">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                </div>
-                <h3 className="mt-5 font-display text-[1.12rem] leading-snug font-semibold tracking-[-0.025em] text-ink">
-                  {industry.name}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{industry.copy}</p>
+                <SpotlightCard
+                  spot="rgba(22, 104, 255, 0.1)"
+                  className="group flex h-full flex-col rounded-[1.6rem] border border-line/80 bg-white/65 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-ink/15 hover:bg-white hover:shadow-[0_28px_54px_-34px_rgba(22,104,255,0.4)] sm:p-6"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span
+                      className={cn(
+                        'inline-flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110',
+                        TILE_TONES[i % TILE_TONES.length],
+                      )}
+                    >
+                      <Icon className="size-5" />
+                    </span>
+                    <span className="font-mono text-[0.62rem] text-muted-foreground/45">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 font-display text-[1.12rem] leading-snug font-semibold tracking-[-0.025em] text-ink">
+                    {industry.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{industry.copy}</p>
+                </SpotlightCard>
               </Reveal>
             )
           })}

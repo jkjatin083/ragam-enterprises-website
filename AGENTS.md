@@ -47,6 +47,7 @@ src/
   components/site/             Page sections: Header, Hero, CapabilityMarquee, ProductCatalog,
                                Capabilities, Story, Configurator, Process, Industries, Faq, CtaBand,
                                Footer, ProductDialog, EnquirySheet, CommandMenu, Reveal, ScrollProgress,
+                               MotionGraphics (SpotlightCard, RotatingBadge, WireTrace, HeroParticles),
                                AnimatedNumber, Logo
 .github/workflows/deploy.yml   GitHub Pages build + deploy
 DESIGN.md                      Full visual system + agent guide
@@ -62,10 +63,10 @@ CREDITS.md                     Photography credits and usage
 5. **Keep claims factual.** Only use verified facts already in `src/lib/data.ts`: Est. 1983, Narela New Delhi 110040, GSTIN 07AAIPB7632D1Z2 (registered 2017), proprietor Ravinder Nath Bhardwaj, 11–25 employees, ₹5–25 Cr turnover band, IndiaMART member since July 2011, 36 listed products, phone +91 8047 312 393 (IndiaMART line). Never invent certifications (ISO/BIS/ISI) or customers.
 6. **Stock photography must stay labelled.** Keep “representative image” context labels and update `Footer.tsx` credits (and `CREDITS.md`) whenever a Pexels/Wikimedia image is added, swapped or removed.
 7. **Never hand-edit `public/images/products|real` WebPs.** Change `scripts/process-images.mjs` and re-run `npm.cmd run images`. Raw originals live in `assets-source/` (not in `public/`).
-8. **Respect reduced motion.** New animations use `motion/react` (`useReducedMotion`, `MotionConfig reducedMotion="user"` already wraps the app) or CSS that is disabled inside the `prefers-reduced-motion` block in `src/index.css`.
+8. **Respect reduced motion.** New animations use `motion/react` (`useReducedMotion`, `MotionConfig reducedMotion="user"` already wraps the app) or CSS that is disabled inside the `prefers-reduced-motion` block in `src/index.css`. Every new CSS animation class must be added to that block's kill list; canvas motion (e.g. `HeroParticles`) must return null / not start under `useReducedMotion()`.
 9. **TypeScript is strict about unused locals.** Run `npx.cmd tsc -b` after edits. `tsconfig.app.json` uses `paths: { "@/*": ["./src/*"] }` without `baseUrl` (TS 7).
 10. **Motion typing:** define reusable easings as `[number, number, number, number]` tuples when used inside `Variants`.
-11. **Menubar is always off-white.** The sticky `<header>` in `Header.tsx` uses `bg-paper/92 text-ink backdrop-blur-xl` in both top and scrolled states (only height and a scroll shadow change). Keep the dark logo, ink nav links and light search/menu pills; the utility strip above stays dark.
+11. **Menubar is always off-white.** The sticky `<header>` in `Header.tsx` is a transparent sticky wrapper (`pt-3`) holding a floating glass capsule (`rounded-[1.6rem] border-ink/10 bg-paper/88` → `bg-paper/94` + `backdrop-blur-2xl` when scrolled, `70px → 60px`). It stays in the off-white/paper family in both top and scrolled states (only height, background opacity and scroll shadow change) — keep the dark logo, ink nav links, recessed pill nav with white sliding active pill, and light search/menu pills; the utility strip above stays dark `#060915`. The mega menu panel is an `AnimatePresence` sibling under the capsule that relies on header `onMouseLeave`, outside pointerdown and Escape to close.
 12. **Catalogue size:** 22 featured products in `src/lib/data.ts` — Power Cords 8, Wiring Harness 4, Wires & Cables 10 — selected from Ragam's 36 IndiaMART listings and the cable/power groups on IndiaMART's [PCI cards/adapters category page](https://dir.indiamart.com/indianexporters/pci-cards-adapters.html). Header mega-menu shows the first 5 (`PRODUCTS.slice(0, 5)`); keep new items grouped by category. When adding products, update `index.html` (ItemList JSON-LD `numberOfItems` + item, keywords), `Footer.tsx` credits / `CREDITS.md` for any new imagery, and `README.md` counts.
 
 ## Design change checklist

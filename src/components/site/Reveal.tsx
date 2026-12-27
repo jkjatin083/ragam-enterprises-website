@@ -7,23 +7,25 @@ export function Reveal({
   children,
   className,
   delay = 0,
-  y = 26,
+  y = 28,
+  scale = 1,
   once = true,
 }: {
   children: ReactNode
   className?: string
   delay?: number
   y?: number
+  scale?: number
   once?: boolean
 }) {
   const reduce = useReducedMotion()
   return (
     <motion.div
       className={cn(className)}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduce ? false : { opacity: 0, y, scale }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once, margin: '-70px' }}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>
@@ -51,21 +53,35 @@ export function SectionLabel({
             : 'border-teal/30 bg-white/70 shadow-[0_6px_18px_-12px_rgba(15,163,155,0.55)]',
         )}
       >
-        <span
-          className={cn(
-            'inline-block size-1.5 rounded-full',
-            dark ? 'bg-sun' : 'bg-teal',
-          )}
-        />
-        {index && (
+        <span className="relative flex size-3 items-center justify-center">
           <span
             className={cn(
-              'eyebrow',
-              dark ? 'text-white/45' : 'text-muted-foreground/70',
+              'pulse-ring absolute inline-flex size-2.5 rounded-full',
+              dark ? 'bg-sun/40' : 'bg-teal/40',
             )}
-          >
-            {index}
-          </span>
+          />
+          <span
+            className={cn(
+              'relative inline-flex size-1.5 rounded-full',
+              dark ? 'bg-sun' : 'bg-teal',
+            )}
+          />
+        </span>
+        {index && (
+          <>
+            <span
+              className={cn(
+                'eyebrow',
+                dark ? 'text-white/45' : 'text-muted-foreground/70',
+              )}
+            >
+              {index}
+            </span>
+            <span
+              aria-hidden="true"
+              className={cn('h-3 w-px', dark ? 'bg-white/18' : 'bg-ink/12')}
+            />
+          </>
         )}
         <span className={cn('eyebrow', dark ? 'text-teal-bright' : 'text-teal-deep')}>
           {children}

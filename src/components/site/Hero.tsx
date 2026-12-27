@@ -1,10 +1,19 @@
 import { useEffect, useRef } from 'react'
-import { motion, useReducedMotion, type Variants } from 'motion/react'
-import { ArrowRight, MapPin, ScrollText, ShieldCheck, Sparkles } from 'lucide-react'
+import type { PointerEvent as ReactPointerEvent } from 'react'
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  type Variants,
+} from 'motion/react'
+import { ArrowDown, ArrowRight, MapPin, ScrollText, ShieldCheck, Sparkles, Zap } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { assetUrl } from '@/lib/utils'
 import { AnimatedNumber } from './AnimatedNumber'
+import { HeroParticles, RotatingBadge } from './MotionGraphics'
 
 const STATS = [
   { value: 40, suffix: '+', unit: 'yrs', label: 'Making cords since 1983' },
@@ -19,18 +28,43 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
 const container: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.075, delayChildren: 0.04 } },
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.06 } },
 }
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 22 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
+  hidden: { opacity: 0, y: 26, filter: 'blur(10px)' },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: { duration: 0.8, ease: EASE },
+  },
 }
 
 export function Hero() {
   const reduce = useReducedMotion()
   const sectionRef = useRef<HTMLElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+
+  // Subtle pointer parallax so the film feels alive behind the centered copy.
+  const pointerX = useMotionValue(0)
+  const pointerY = useMotionValue(0)
+  const smoothX = useSpring(pointerX, { stiffness: 55, damping: 18, mass: 0.6 })
+  const smoothY = useSpring(pointerY, { stiffness: 55, damping: 18, mass: 0.6 })
+  const filmX = useTransform(smoothX, [-0.5, 0.5], [-16, 16])
+  const filmY = useTransform(smoothY, [-0.5, 0.5], [-10, 10])
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLElement>) => {
+    if (reduce || event.pointerType === 'touch') return
+    const rect = event.currentTarget.getBoundingClientRect()
+    pointerX.set((event.clientX - rect.left) / rect.width - 0.5)
+    pointerY.set((event.clientY - rect.top) / rect.height - 0.5)
+  }
+
+  const resetPointer = () => {
+    pointerX.set(0)
+    pointerY.set(0)
+  }
 
   // Pause the film when the hero scrolls out of view so it isn't burning cycles
   // further down the page. Reduced-motion visitors get the static poster instead.
@@ -58,91 +92,114 @@ export function Hero() {
     <section
       ref={sectionRef}
       id="home"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointer}
       className="hero-vignette relative flex min-h-[calc(100svh-118px)] items-center overflow-hidden bg-[#050915] text-white"
       aria-labelledby="hero-heading"
     >
-      {/* Full-bleed process film behind the copy */}
+      {/* Full-bleed process film behind the centered copy */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        {reduce ? (
-          <img
-            src={HERO_POSTER}
-            alt=""
-            width={1920}
-            height={1080}
-            className="size-full object-cover brightness-[1.06] saturate-[1.05]"
-          />
-        ) : (
-          <video
-            ref={videoRef}
-            className="size-full object-cover brightness-[1.06] saturate-[1.05]"
-            src={HERO_VIDEO}
-            poster={HERO_POSTER}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            tabIndex={-1}
-          />
-        )}
+        <motion.div
+          className="absolute -inset-[2.5%]"
+          style={reduce ? undefined : { x: filmX, y: filmY }}
+        >
+          {reduce ? (
+            <img
+              src={HERO_POSTER}
+              alt=""
+              width={1920}
+              height={1080}
+              className="size-full object-cover brightness-[1.2] contrast-[1.03] saturate-[1.12]"
+            />
+          ) : (
+            <video
+              ref={videoRef}
+              className="size-full object-cover brightness-[1.2] contrast-[1.03] saturate-[1.12]"
+              src={HERO_VIDEO}
+              poster={HERO_POSTER}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              tabIndex={-1}
+            />
+          )}
+        </motion.div>
 
-        {/* Legibility scrims: deep ink behind the copy, opening up over the machinery */}
-        <div className="absolute inset-0 bg-[#050915]/82 lg:bg-[linear-gradient(90deg,rgba(5,9,21,0.95)_0%,rgba(5,9,21,0.88)_24%,rgba(5,9,21,0.62)_41%,rgba(5,9,21,0.12)_58%,rgba(5,9,21,0)_76%,rgba(5,9,21,0.14)_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,9,21,0.5)_0%,rgba(5,9,21,0.06)_16%,rgba(5,9,21,0)_50%,rgba(5,9,21,0.52)_100%)]" />
+        {/* Legibility scrims: the film stays bright everywhere the copy isn't */}
+        <div className="absolute inset-0 bg-[#050915]/30 lg:hidden" />
+        <div className="absolute inset-0 hidden bg-[radial-gradient(ellipse_64%_72%_at_50%_50%,rgba(5,9,21,0.79)_0%,rgba(5,9,21,0.57)_36%,rgba(5,9,21,0.2)_64%,rgba(5,9,21,0.03)_84%,rgba(5,9,21,0)_100%)] lg:block" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_92%_64%_at_50%_50%,rgba(5,9,21,0.6)_0%,rgba(5,9,21,0.28)_58%,rgba(5,9,21,0)_100%)] lg:hidden" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,9,21,0.6)_0%,rgba(5,9,21,0.16)_17%,rgba(5,9,21,0.02)_46%,rgba(5,9,21,0.54)_100%)]" />
         <div className="noise-overlay absolute inset-0" />
+
+        {/* Constellation sparks drifting across the open sides of the frame */}
+        <HeroParticles className="opacity-80 [mask-image:radial-gradient(ellipse_42%_50%_at_50%_50%,transparent_12%,black_78%)]" />
+
+        {/* Thin luminous frame + corner ticks (HUD-inspired cinematic crop) */}
+        <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent_0%,rgba(43,212,200,0.55)_30%,rgba(255,224,102,0.65)_50%,rgba(43,212,200,0.55)_70%,transparent_100%)] opacity-70" />
+        <span className="absolute top-6 left-6 hidden size-7 border-t border-l border-white/25 sm:block lg:top-8 lg:left-8" />
+        <span className="absolute top-6 right-6 hidden size-7 border-t border-r border-white/25 sm:block lg:top-8 lg:right-8" />
+        <span className="absolute bottom-6 left-6 hidden size-7 border-b border-l border-white/25 sm:block lg:bottom-8 lg:left-8" />
+        <span className="absolute right-6 bottom-6 hidden size-7 border-r border-b border-white/25 sm:block lg:right-8 lg:bottom-8" />
       </div>
 
-      <div className="container-page relative z-10 w-full py-12 lg:py-14">
-        {/* Copy */}
+      <div className="container-page relative z-10 flex w-full justify-center py-10 sm:py-16 lg:pt-12 lg:pb-24 xl:pt-14 xl:pb-28">
         <motion.div
-          className="relative max-w-2xl"
+          className="relative flex max-w-5xl flex-col items-center text-center"
           variants={container}
           initial={reduce ? false : 'hidden'}
           animate="show"
         >
           <motion.div
             variants={fadeUp}
-            className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.055] py-1.5 pr-4 pl-2.5 backdrop-blur"
+            className="inline-flex items-center gap-2.5 rounded-full border border-white/16 bg-[#050915]/42 py-1.5 pr-4 pl-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl"
           >
             <span className="relative flex size-4 items-center justify-center">
               <span className="pulse-ring absolute inline-flex size-3 rounded-full bg-sun/70" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-sun" />
+              <span className="relative inline-flex size-1.5 rounded-full bg-sun shadow-[0_0_10px_rgba(255,210,63,0.9)]" />
             </span>
-            <span className="eyebrow text-[0.625rem] text-white/72">
-              Power cord manufacturer · New Delhi · Since 1983
+            <span className="eyebrow text-[0.6rem] whitespace-nowrap text-white/78 sm:text-[0.625rem]">
+              <span className="sm:hidden">Power cords · New Delhi · Since 1983</span>
+              <span className="hidden sm:inline">
+                Power cord manufacturer · New Delhi · Since 1983
+              </span>
             </span>
           </motion.div>
 
           <motion.h1
             variants={fadeUp}
             id="hero-heading"
-            className="mt-6 font-display text-[2.9rem] leading-[0.96] font-semibold tracking-[-0.05em] text-balance text-white sm:text-[4rem] lg:text-[4.35rem] xl:text-[5.1rem]"
+            className="mt-5 font-display text-[2.55rem] leading-[0.95] font-semibold tracking-[-0.05em] text-balance text-white [text-shadow:0_6px_40px_rgba(5,9,21,0.55)] sm:mt-6 sm:text-[4.1rem] lg:text-[4.9rem] xl:text-[5.6rem]"
           >
             Power,
+            <br className="sm:hidden" /> engineered
             <br />
-            engineered
-            <br />
-            to <span className="text-gradient-bright">connect.</span>
+            to{' '}
+            <span className="text-gradient-bright text-gradient-animate">connect.</span>
           </motion.h1>
 
           <motion.p
             variants={fadeUp}
-            className="mt-6 max-w-xl text-[0.9875rem] leading-[1.75] text-white/64 sm:text-[1.0625rem]"
+            className="mt-4 max-w-2xl text-[0.95rem] leading-[1.7] text-white/80 [text-shadow:0_2px_18px_rgba(5,9,21,0.65)] sm:mt-6 sm:text-[1.0625rem] sm:leading-[1.75]"
           >
             Ragam Enterprises manufactures{' '}
-            <strong className="font-semibold text-white/88">2-pin and 3-pin power cords</strong>,
-            computer cords, wire harnesses and PVC cables in Narela, New Delhi — made to your
+            <strong className="font-semibold text-white">
+              2-pin and 3-pin power cords
+            </strong>
+            , computer cords, wire harnesses and PVC cables in Narela, New Delhi — made to your
             drawing and supplied in bulk across India.
           </motion.p>
 
           <motion.div
             variants={fadeUp}
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+            className="mt-6 flex w-full max-w-xs flex-col items-stretch gap-3 sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center"
           >
             <Button
               asChild
               size="xl"
-              className="group h-13 border-0 bg-[linear-gradient(95deg,#0c47c7_0%,#1668ff_52%,#0b8fb5_100%)] px-6 text-white shadow-[0_22px_50px_-20px_rgba(22,104,255,0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_28px_58px_-18px_rgba(22,104,255,1)]"
+              className="btn-shine group h-13 border-0 bg-[linear-gradient(95deg,#0c47c7_0%,#1668ff_52%,#0b8fb5_100%)] px-7 text-white shadow-[0_22px_50px_-18px_rgba(22,104,255,0.95)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_28px_58px_-16px_rgba(22,104,255,1)]"
             >
               <a href="#products">
                 Explore the range
@@ -153,7 +210,7 @@ export function Hero() {
               asChild
               size="xl"
               variant="outline"
-              className="group h-13 border-white/18 bg-white/[0.035] px-6 text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-sun/45 hover:bg-white/10 hover:text-white"
+              className="group h-13 border-white/25 bg-[#050915]/35 px-7 text-white backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-sun/50 hover:bg-[#050915]/55 hover:text-white"
             >
               <a href="#customise">
                 <Sparkles className="size-4 text-sun transition-transform duration-500 group-hover:rotate-12" />
@@ -164,7 +221,7 @@ export function Hero() {
 
           <motion.div
             variants={fadeUp}
-            className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-white/55"
+            className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-white/72 [text-shadow:0_1px_12px_rgba(5,9,21,0.7)] sm:mt-6"
           >
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="size-3.5 text-teal-bright" />
@@ -182,21 +239,24 @@ export function Hero() {
 
           <motion.dl
             variants={fadeUp}
-            className="mt-9 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-6"
+            className="mt-6 grid w-full max-w-2xl grid-cols-3 gap-2 sm:mt-9 sm:gap-3.5"
           >
             {STATS.map((stat) => (
-              <div key={stat.label}>
+              <div
+                key={stat.label}
+                className="rounded-2xl border border-white/14 bg-[#050915]/42 px-2.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-md transition-colors duration-300 hover:border-white/25 hover:bg-[#050915]/55 sm:px-4 sm:py-3.5"
+              >
                 <dt className="sr-only">{stat.label}</dt>
                 <dd>
-                  <span className="font-display text-[1.8rem] font-semibold tracking-[-0.04em] text-white">
+                  <span className="font-display text-[1.55rem] leading-none font-semibold tracking-[-0.04em] text-white sm:text-[2rem]">
                     <AnimatedNumber value={stat.value} suffix={stat.suffix} />
                   </span>
                   {stat.unit && (
-                    <span className="ml-1 font-display text-sm font-semibold text-teal-bright">
+                    <span className="ml-1 font-display text-xs font-semibold text-teal-bright sm:text-sm">
                       {stat.unit}
                     </span>
                   )}
-                  <span className="mt-1.5 block text-[0.72rem] leading-snug text-white/48">
+                  <span className="mt-1.5 block text-[0.66rem] leading-snug text-white/62 sm:text-[0.72rem]">
                     {stat.label}
                   </span>
                 </dd>
@@ -206,8 +266,33 @@ export function Hero() {
         </motion.div>
       </div>
 
+      {/* Rotating seal — bottom-left desktop */}
+      <div className="pointer-events-none absolute bottom-7 left-8 z-10 hidden lg:block">
+        <RotatingBadge
+          text="RAGAM ENTERPRISES · EST. 1983 · NARELA · "
+          duration="26s"
+          className="size-[104px] rounded-full border border-white/16 bg-[#050915]/45 text-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md"
+          center={<Zap className="size-5 text-sun drop-shadow-[0_0_10px_rgba(255,210,63,0.7)]" />}
+        />
+      </div>
+
+      {/* Scroll cue — bottom-center desktop */}
+      <a
+        href="#products"
+        aria-label="Scroll to the product range"
+        className="hero-scroll-cue group absolute bottom-7 left-1/2 z-10 -translate-x-1/2 flex-col items-center gap-2 text-white/60 transition-colors duration-300 hover:text-white"
+      >
+        <span className="font-mono text-[0.55rem] font-semibold tracking-[0.24em] uppercase">
+          Scroll
+        </span>
+        <span className="relative flex h-9 w-5 items-start justify-center rounded-full border border-white/28 bg-[#050915]/35 pt-1.5 backdrop-blur">
+          <span className="scroll-dot block size-1 rounded-full bg-sun shadow-[0_0_8px_rgba(255,210,63,0.9)]" />
+        </span>
+        <ArrowDown className="size-3 opacity-0 transition-all duration-300 group-hover:translate-y-0.5 group-hover:opacity-100" />
+      </a>
+
       {/* Quiet disclosure that the film is representative process footage */}
-      <div className="pointer-events-none absolute right-8 bottom-6 z-10 hidden items-center gap-2 rounded-full border border-white/12 bg-black/35 px-3 py-1.5 font-mono text-[0.58rem] font-semibold tracking-[0.14em] text-white/62 uppercase backdrop-blur-md lg:inline-flex">
+      <div className="pointer-events-none absolute right-8 bottom-7 z-10 hidden items-center gap-2 rounded-full border border-white/16 bg-[#050915]/45 px-3 py-1.5 font-mono text-[0.58rem] font-semibold tracking-[0.14em] text-white/72 uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-md lg:inline-flex">
         <span className="relative flex size-2 items-center justify-center">
           <span className="pulse-ring absolute inline-flex size-2 rounded-full bg-sun/60" />
           <span className="relative inline-flex size-1 rounded-full bg-sun" />

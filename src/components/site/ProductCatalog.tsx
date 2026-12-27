@@ -238,7 +238,7 @@ export function ProductCatalog() {
                 >
                   <Card
                     className={cn(
-                      'group relative flex h-full flex-col gap-0 overflow-hidden rounded-[1.75rem] border-line/80 bg-white p-0 transition-[border-color,box-shadow] duration-500 hover:border-ink/15',
+                      'card-sheen group relative flex h-full flex-col gap-0 overflow-hidden rounded-[1.75rem] border-line/80 bg-white p-0 transition-[border-color,box-shadow] duration-500 hover:border-ink/15',
                       accent.glow,
                     )}
                   >

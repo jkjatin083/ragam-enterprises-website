@@ -345,21 +345,272 @@
     linear-gradient(180deg, #090d1c 0%, #0b1124 55%, #080c19 100%);
 }
 
+/* ---------- Motion graphics (MotionSites-inspired) ---------- */
+@keyframes ragam-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-slow {
+  animation: ragam-orbit 24s linear infinite;
+}
+
+.orbit-slower {
+  animation: ragam-orbit 48s linear infinite;
+}
+
+@keyframes ragam-aurora {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(5%, -7%, 0) scale(1.14);
+  }
+  66% {
+    transform: translate3d(-5%, 5%, 0) scale(0.92);
+  }
+}
+
+.aurora-drift {
+  animation: ragam-aurora 18s ease-in-out infinite;
+}
+
+.aurora-drift-rev {
+  animation: ragam-aurora 24s ease-in-out infinite reverse;
+}
+
+@keyframes ragam-dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.current-flow {
+  stroke-dasharray: 14 86;
+  animation: ragam-dash 3.4s linear infinite;
+}
+
+.current-flow-slow {
+  stroke-dasharray: 7 93;
+  animation: ragam-dash 5.8s linear infinite;
+}
+
+@keyframes ragam-marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: ragam-marquee-reverse 46s linear infinite;
+}
+
+.marquee-track-reverse:hover {
+  animation-play-state: paused;
+}
+
+.text-stroke-white {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.42);
+  color: transparent;
+}
+
+@keyframes ragam-gradient-pan {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.text-gradient-animate {
+  background-size: 220% auto;
+  animation: ragam-gradient-pan 7s ease-in-out infinite;
+}
+
+@keyframes ragam-grid-pan {
+  to {
+    background-position: 72px 72px;
+  }
+}
+
+.grid-lines-animated {
+  animation: ragam-grid-pan 26s linear infinite;
+}
+
+@keyframes ragam-scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(11px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(11px);
+    opacity: 0;
+  }
+}
+
+.scroll-dot {
+  animation: ragam-scroll-dot 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes ragam-pop {
+  0% {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.count-pop {
+  animation: ragam-pop 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ragam-shine-sweep {
+  from {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-shine:hover::after {
+  transform: translateX(260%) skewX(-20deg);
+}
+
+/* Pointer-following spotlight glow (set --mx / --my inline via SpotlightCard) */
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 0%),
+    var(--spot, rgba(120, 190, 255, 0.16)),
+    transparent 64%
+  );
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Diagonal sheen across product cards on hover */
+.card-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(108deg, transparent 36%, rgba(255, 255, 255, 0.42) 50%, transparent 64%);
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+/* Hero scroll cue only appears when the viewport is tall enough to keep it
+   clear of the stat cards (e.g. 1440×900+, hidden on short laptops). */
+.hero-scroll-cue {
+  display: none;
+}
+
+@media (min-width: 1024px) and (min-height: 880px) {
+  .hero-scroll-cue {
+    display: flex;
+  }
+}
+
+/* Faint animated dot-grid used behind glass panels */
+.dot-grid {
+  background-image: radial-gradient(rgba(11, 16, 32, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.dot-grid-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .marquee-track,
+  .marquee-track-reverse,
   .spin-slow,
+  .orbit-slow,
+  .orbit-slower,
+  .aurora-drift,
+  .aurora-drift-rev,
+  .current-flow,
+  .current-flow-slow,
+  .text-gradient-animate,
+  .grid-lines-animated,
+  .scroll-dot,
+  .count-pop,
   .pulse-ring,
   .float-slow,
   .float-soft,
   .shimmer::after {
     animation: none !important;
   }
+  .btn-shine::after,
+  .card-sheen::after {
+    display: none;
+  }
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

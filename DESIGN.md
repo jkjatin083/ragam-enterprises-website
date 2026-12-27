@@ -122,20 +122,22 @@ components:
     surface: "white/70 + teal border (light) or teal-bright/8 + teal-bright/30 border (dark)"
     content: "coloured status dot + mono index + label"
   nav:
-    height: "82px (top), 68px (scrolled, blurred paper)"
-    links: "text-base font-semibold, rounded-full, .animated-underline on hover/expand"
+    height: "floating capsule 70px (top), 60px (scrolled, blurred paper)"
+    links: "compact pill nav (text-[0.8rem] base, xl 0.875rem) in a recessed capsule; sliding white active pill (layoutId) driven by scroll-spy"
     cta: "gradient Enquiry pill with white count badge"
 motion:
   easing: "cubic-bezier(0.16, 1, 0.3, 1)"
-  reveal: "opacity 0→1 + translateY 26px, 0.7s, stagger 0.045–0.08s"
+  reveal: "opacity 0→1 + translateY 28px (optional scale), 0.8s, stagger 0.045–0.08s"
   hover-lift: "translateY(-6px) on product cards; -4px to -6px on interactive cards"
-  hero-film: "full-bleed 8 s muted looping process film (1920×1080, 24 fps) behind the copy; pauses when scrolled out of view"
-  marquee: "38s linear infinite blue→aqua band; pauses on hover"
-  scroll-progress: "3px rainbow bar fixed top, spring scaleX"
-  timeline: "scroll-linked scaleY spring line in Quality & Process (electric→aqua→tangerine)"
+  hero-film: "full-bleed 8 s muted looping process film (1920×1080, 24 fps) behind centered copy, brightness 1.2, subtle pointer parallax; pauses when scrolled out of view"
+  hero-particles: "lightweight canvas constellation drifting on the open sides of the hero, pointer-linked and paused off-screen"
+  marquee: "tilted dual-row band — bright gradient row drifting left + ink row drifting right, 38s each; pauses on hover"
+  scroll-progress: "3px rainbow bar fixed top, spring scaleX, with a comet head"
+  timeline: "scroll-linked scaleY spring line in Quality & Process (electric→aqua→tangerine) with a travelling pulse dot at the progress head"
   counters: "Hero stats count from 0 in 1.35s ease-out when in view"
   image-swap: "Configurator base image fades/scales in (0.5s); spec code slides up on change (0.25s)"
-  reduced-motion: "MotionConfig reducedMotion='user' + CSS @media disables marquee/float/pulse; Reveal renders statically; hero swaps the film for its poster frame"
+  ambient-graphics: "travelling current traces (WireTrace), rotating circular text badges, spotlight cards that track the pointer, drifting aurora blobs, animated section-label pulse and gradient text shimmer"
+  reduced-motion: "MotionConfig reducedMotion='user' + CSS @media disables marquee/float/pulse/spin/aurora/current/marquee-reverse/sheen/scroll-dot; Reveal renders statically; hero swaps the film for its poster frame and drops the particle canvas"
 ---
 
 # Ragam Enterprises — Design System
@@ -159,7 +161,7 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 
 | Order | Section | Surface | Purpose |
 | --- | --- | --- | --- |
-| 1 | Header + Hero | Full-bleed process film (`ragam-hero-8s.mp4`) under an ink scrim, `#050915` fallback | Cinematic first impression, film with copy overlay |
+| 1 | Header + Hero | Floating off-white glass pill over full-bleed process film (`ragam-hero-8s.mp4`) under a light radial ink scrim, `#050915` fallback | Cinematic first impression, centered copy over visible film |
 | 2 | Capability marquee | **Bright gradient band** (electric deep → electric → aqua → teal) | Burst of UKB-style colour + product keywords |
 | 3 | Product catalogue | Warm paper (`#f5f2ec`), white cards | Calm, scannable browsing of 22 products |
 | 4 | Capabilities bento | Ink (`#0b1020`) | Material story — cable rack, conductor, PVC batches, pillars |
@@ -222,7 +224,7 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 
 ## 4. Typography
 
-- **Display — Sora Variable (600):** headlines, stat figures, product names, spec headings. Tracking is tight (`-0.03em` to `-0.05em`). Hero h1 runs `2.9rem → 5.1rem` at line-height `0.96`.
+- **Display — Sora Variable (600):** headlines, stat figures, product names, spec headings. Tracking is tight (`-0.03em` to `-0.05em`). Hero h1 is centered and runs `2.55rem → 5.6rem` at line-height `0.95`.
 - **Body/UI — Manrope Variable (400–700):** paragraphs, buttons, navigation, labels, form fields. Body copy sits at `0.95–1.0625rem` with `1.7–1.75` line-height.
 - **Engineering mono — JetBrains Mono Variable:** `.eyebrow` labels (uppercase, `0.14–0.18em` tracking), section indices (`01`…`07`), configurator reference codes (`RG-PC-3P-100-BK`), GSTIN, image capacity tags, marquee items.
 - **Gradient headline rule:** one highlighted phrase per heading — use `.text-gradient-bright` on dark, `.text-gradient-electric` on light. Never gradient an entire paragraph.
@@ -232,15 +234,17 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 - **Full-width, edge-to-edge.** `.container-page` sets `width:100%; max-width:none; padding-inline: clamp(1.5rem, 3vw, 3.25rem)`. Do **not** reintroduce a centered `max-w-7xl` page shell.
 - Inner text blocks may use local max-widths (`max-w-xl`–`max-w-3xl`) for readable line lengths.
 - Section rhythm: `py-20` mobile → `py-24/py-28` desktop; inner grid gaps `1rem–1.5rem`.
-- Header heights: top `82px`, scrolled `68px`. The sticky menubar is **always off-white** (`bg-paper/92` + blur, dark logo and ink text) — at the top of the page it sits directly under the thin dark utility strip, and on scroll it only tightens and gains a soft hairline shadow. It never flips to a dark bar over the hero. Desktop nav appears at `xl+` with `text-base font-semibold` links; mobile uses a full-height left sheet.
-- Z-index map: scroll progress `z-[70]`, header/utility `z-40`, hero film + scrims `z-0`, hero copy and footage chip `z-10`, overlays/dialogs from Radix.
+- Header: dark utility strip (`h-9`) + sticky wrapper (`px-3 pt-3 sm:px-4 lg:px-6`) holding a floating glass capsule — `70px` at the top, tightening to `60px` on scroll. The capsule is **always off-white** (`bg-paper/88`, `backdrop-blur-2xl`, `border-ink/10`) with dark logo, ink nav links and light search pills; it never flips to a dark bar over the hero. Desktop nav appears at `lg+` (compact links that widen at `xl+`); mobile uses a full-height left sheet.
+- Z-index map: scroll progress `z-[70]`, header/utility `z-40`, mega menu `z-50`, hero film + scrims `z-0`, hero copy / rotating badge / scroll cue / footage chip `z-10`, overlays/dialogs from Radix.
 
 ## 6. Component Blueprint
 
 ### Header & navigation
 - Dark utility strip (`h-9`) with phone + GST note; float rainbow scroll-progress bar across the very top.
-- Sticky menubar is always off-white (`bg-paper/92` + `backdrop-blur-xl`, hairline `border-line/70`), with the dark logo mark, ink nav links and light search/menu pills in **both** top and scrolled states; only height (`82px → 68px`) and a soft scroll shadow change. The Enquiry pill stays a bright electric gradient with a white count badge.
-- Nav links & Products trigger use `.animated-underline`; Products mega-menu has two columns (range links with category dots + 5 featured products with thumbnails).
+- Floating off-white glass pill menubar (MotionSites-style capsule): sticky wrapper with `pt-3` breathing room, `rounded-[1.6rem]`, `border-ink/10`, `bg-paper/88` → `bg-paper/94`, `backdrop-blur-2xl`, soft inner highlight and drop shadow. Height `70px → 60px` on scroll (`Logo compact`), with the dark logo, ink nav links and light circular search / menu pills in **both** states. The Enquiry pill stays a bright electric gradient (`btn-shine`) with a white `count-pop` badge.
+- Primary nav lives in a recessed capsule (`rounded-full`, `bg-ink/[0.045]`, inset shadow). The active link (scroll-spy via `IntersectionObserver` over `#home, #products, #capabilities, #customise, #quality, #about, #contact`) gets a sliding white pill via `layoutId="nav-active-pill"`.
+- Products mega-menu (`AnimatePresence` panel under the pill): three columns — browse-by-range category tiles (icon tiles in category colours), 5 popular products with thumbnails, and a dark customisation promo tile with `WireTrace`, gradient CTA and IndiaMART link — plus a bottom strip. Opens on hover/click, closes on header mouse-leave, outside pointerdown, blur or Escape; `MouseEnter` on other links closes it.
+- Mobile sheet: dark gradient header with logo + aurora blob, search button, numbered display-size nav links, product-range tiles and popular products, then Call / Enquiry actions; content children are `shrink-0` so the header never compresses.
 - Search pill opens the `⌘K` command palette.
 
 ### Buttons
@@ -264,24 +268,32 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 - Three process step cards use bright gradient icon tiles (electric→aqua, tangerine→magenta, grape→electric).
 
 ### Process timeline
-- Scroll-linked 2px gradient line (`electric → aqua → tangerine`) scales from top as the user reads through four steps, using `useScroll` + `useSpring`.
+- Scroll-linked 2px gradient line (`electric → aqua → tangerine`) scales from top as the user reads through four steps, using `useScroll` + `useSpring`, with a glowing pulse dot riding the progress head (`useTransform`).
 - Number badges: 44px `electric → aqua` gradient circles with white ring separation.
 - Quality collage: zoom-on-hover cable-reel photo, floating inset photo, sun-yellow GST verification pill.
 
+### Hero (centered cinematic)
+- Full-bleed process film (`brightness 1.2`, `contrast 1.03`, `saturate 1.12`) fills `min-h-[calc(100svh-118px)]`; subtle pointer parallax on the film layer (`useMotionValue`/`useSpring`/`useTransform`, skipped for touch and reduced motion).
+- Legibility: light centered radial scrim (desktop + mobile variants), top/bottom vertical gradient, `noise-overlay`, thin luminous top hairline and corner crop ticks. The film stays visibly bright on the open sides.
+- Copy is centered over the film: glass eyebrow pill with pulse dot, 2-line `text-gradient-bright text-gradient-animate` headline, brighter paragraph, gradient primary CTA (`btn-shine`) + glass secondary CTA, trust chips and 3 glass stat cards.
+- Motion graphics: `HeroParticles` constellation canvas masked away from the centre, `RotatingBadge` seal bottom-left (desktop), animated scroll cue bottom-centre (desktop, only shown when the viewport is at least 1024×880 so it stays clear of the stat cards), and the `Process film · representative footage` chip bottom-right (desktop).
+- Reduced motion: static poster image instead of video, no particle canvas, no parallax.
+
 ### Capabilities (dark bento)
-- Large cable-rack photo tile with caption overlay; conductor card with copper “Cu” watermark; PVC-granules photo tile; four pillar cards with differently tinted icon tiles (teal-bright, sun, tangerine, violet) that straighten and scale on hover.
+- Large cable-rack photo tile with caption overlay; conductor card with copper “Cu” watermark and orbiting conic halo; PVC-granules photo tile; four pillar cards with differently tinted icon tiles (teal-bright, sun, tangerine, violet) that straighten and scale on hover.
+- Every card uses `SpotlightCard` (pointer-tracking `--mx/--my` radial glow), backs onto `grid-lines-animated`, drifting aurora blobs and a `WireTrace` current illustration.
 
 ### Industries
-- 8 cards, each with a distinct bright gradient icon tile (electric→aqua, sun→tangerine, grape→electric, aqua→teal, tangerine→magenta, electric-deep→grape, teal→aqua, magenta→grape) that rotates `-6deg` and scales on hover.
+- 8 cards, each with a distinct bright gradient icon tile (electric→aqua, sun→tangerine, grape→electric, aqua→teal, tangerine→magenta, electric-deep→grape, teal→aqua, magenta→grape) that rotates `-6deg` and scales on hover, inside `SpotlightCard` for a soft light radar spot.
 
 ### Marquee & scroll progress
-- `.bg-bright-marquee` band: white mono uppercase items, sun rotated-square separators, edge fades matching gradient ends, 38s loop, pauses on hover.
-- Fixed 3px rainbow bar tracks scroll with a soft spring.
+- Tilted dual-row band: bright gradient row (`bg-bright-marquee`, `-rotate-[0.9deg]`) drifting left with sun diamond separators, and an ink row (`#070b18`, `rotate-[0.75deg]`) drifting right with teal dots; both rows 38s linear loop, edge fades matching each row, pause on hover. The wrapper carries `overflow-hidden` so the rotated tracks never cause horizontal scroll.
+- Fixed 3px rainbow bar tracks scroll with a soft spring and a white comet head at the leading edge.
 
 ### CTA band, FAQ, Footer
-- CTA band: photo background with dark left-to-right gradient, rainbow top hairline, sun primary CTA, gradient headline highlight, sun icons, outline phone button.
+- CTA band: photo background with dark left-to-right gradient, rainbow top hairline, `WireTrace` current lines, rotating `RotatingBadge` seal (`CUSTOM CORDS · HARNESSES · PVC CABLES ·`, desktop), sun primary CTA (`btn-shine`), gradient headline highlight, sun icons, outline phone button.
 - FAQ: accordion in mist panel; left rail has gradient icon tile + ink call button + outline IndiaMART button.
-- Footer: rainbow hairline, 4-column layout, mono GSTIN, credits dialog, ERP link, back-to-top circle.
+- Footer: rainbow hairline, drifting aurora blobs, `WireTrace`, 4-column layout, mono GSTIN, credits dialog, ERP link, back-to-top circle.
 
 ### Enquiry sheet & dialogs (shadcn/Radix)
 - Enquiry sheet uses React Hook Form + Zod validation, localStorage persistence, summary generation/copy, IndiaMART hand-off and phone CTA. Keep validation messages friendly and inline.
@@ -290,12 +302,12 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 
 All animation is purposeful and restrained to reinforce the engineering story:
 
-- **Entrances:** `Reveal` fades/slides content 26px over `0.7s` with `[0.16, 1, 0.3, 1]`; hero text staggers in at `0.075s`; hero stat numbers count up in `1.35s`.
-- **Ambient:** the hero process film loops (8.0 s, silent, 120 BPM cut rhythm) and pauses via `IntersectionObserver` when the hero leaves the viewport; marquee loops continuously; pulse ring on the hero badge and footage chip.
-- **Hover:** cards lift, images zoom, category shadows tint, icon tiles rotate, buttons lift and arrow icons nudge, nav underlines scale in, product add button scales.
-- **Scroll-linked:** rainbow progress bar; process timeline fill.
+- **Entrances:** `Reveal` fades/slides content 28px over `0.8s` with `[0.16, 1, 0.3, 1]` (optional `scale`); hero content staggers in at `0.08s`; hero stat numbers count up in `1.35s`; `SectionLabel` carries a pulsing status dot.
+- **Ambient:** the hero process film loops (8.0 s, silent, 120 BPM cut rhythm) with subtle pointer parallax and pauses via `IntersectionObserver` when the hero leaves the viewport; `HeroParticles` drifts and links on the open sides (paused off-screen, unmounted for reduced motion); dual-row marquee loops in opposite directions; pulse rings on hero badge / footage chip; gradient hero text shimmers (`text-gradient-animate`); aurora blobs drift; `WireTrace` current pulses travel along circuit paths; circular `RotatingBadge` seals rotate.
+- **Hover:** cards lift, images zoom, category shadows tint, icon tiles rotate, buttons lift and arrow icons nudge, `btn-shine` sweeps a highlight, product cards pass a `card-sheen` glint, `SpotlightCard` tracks the pointer with a soft radial glow, nav links slide an active pill.
+- **Scroll-linked:** rainbow progress bar + comet head; process timeline fill + travelling pulse dot; header capsule tightens `70px → 60px`; scroll-spy moves the nav pill.
 - **State changes:** category filtering reflows with layout + stagger; configurator image crossfades and spec code re-enters on every change; command palette and sheets use Radix transitions.
-- **Reduced motion:** `MotionConfig reducedMotion="user"` disables transform animations for users who prefer reduced motion; CSS `@media (prefers-reduced-motion: reduce)` kills marquee/float/pulse/shimmer and smooth scroll; the hero renders the static poster frame instead of the video. Never rely on motion alone to communicate state.
+- **Reduced motion:** `MotionConfig reducedMotion="user"` disables transform animations for users who prefer reduced motion; CSS `@media (prefers-reduced-motion: reduce)` kills marquee, reverse marquee, float, pulse, orbit, aurora, current flow, shimmer, sheen, scroll-dot and smooth scroll; the hero renders the static poster frame instead of the video and no particle canvas. Never rely on motion alone to communicate state.
 
 ## 8. Photography
 
@@ -310,7 +322,7 @@ All animation is purposeful and restrained to reinforce the engineering story:
 
 - Light cards rest on hairline borders, not heavy shadows; on hover they gain a soft category-tinted glow.
 - Dark surfaces rely on layered radial gradients, `.grid-lines`, and coloured blur halos instead of borders.
-- Hero film sits on `#050915` with layered ink scrims (left-to-right to protect the copy, top/bottom for depth) and a soft-light noise overlay. The right `lg+` side stays open so the machinery reads clearly.
+- Hero film sits on `#050915` with a centered radial ink scrim sized to the copy, lighter top/bottom vertical scrims, a thin luminous top hairline, corner crop ticks and a soft-light noise overlay. Brightness is lifted (`brightness 1.2`) so the film reads clearly on the open sides; constellation particles sit between film and copy, masked out of the centre.
 
 ## 10. Accessibility
 
@@ -325,14 +337,14 @@ All animation is purposeful and restrained to reinforce the engineering story:
 **Do**
 - Keep photography large, sharp and real; use 2K–4K sources compressed to WebP.
 - Use one gradient highlight per headline and one primary bright CTA per band.
-- Use category colours consistently across badges, dots, top bars, header mega-menu dots and mobile menu dots.
+- Use category colours consistently across badges, dots, top bars, header mega-menu icon tiles and mobile menu icon tiles.
 - Keep `.container-page` full-width with the fluid gutter.
 - Use Sora for display, Manrope for body, JetBrains Mono for labels/codes.
 - Run `npx.cmd tsc -b`, `npm.cmd run build` and `npm.cmd run lint` before pushing.
 
 **Don't**
 - Don't wrap the page in a centered `max-w-*` container.
-- Don't flip the sticky menubar to a dark bar at the top of the page — it stays off-white (`bg-paper/92` + blur) in every scroll state.
+- Don't flip the sticky menubar to a dark bar at the top of the page — the floating capsule stays off-white (`bg-paper/88` → `bg-paper/94` + blur) in every scroll state, with the dark logo and ink links.
 - Don't fill whole sections with rainbow gradients or use sun yellow as a large text background.
 - Don't apply `object-cover` to `blend: true` product photos.
 - Don't mount the Three.js studio on the homepage (it stays dev-only behind `?studio=`).
@@ -342,11 +354,11 @@ All animation is purposeful and restrained to reinforce the engineering story:
 
 ## 12. Responsive Behaviour
 
-- **Mobile (`< 640px`):** single-column hero over a darkened film (copy stays legible; footage chip hidden); header shows logo + search + gradient enquiry + menu buttons; product grid 1-up; configurator stacks (builder → spec card → steps); bento tiles stack; footer collapses to single column.
+- **Mobile (`< 640px`):** single-column centered hero over a darkened film (shorter eyebrow, tighter rhythm so it fits one viewport; rotating badge, scroll cue and footage chip hidden), header shows logo + circular search + gradient enquiry + circular menu buttons; product grid 1-up; configurator stacks (builder → spec card → steps); bento tiles stack; footer collapses to single column.
 - **Tablet (`md`):** product grid 2-up; configurator step cards 3-up; industries 2-up.
-- **Desktop (`lg`):** hero copy sits on the left third of a full-bleed film; bento 12-col; configurator 2-col with sticky spec card; industries 4-up; footer 4-col.
-- **Wide (`xl+`):** full nav links visible; product grid 3-up; hero film opens up across the right half.
-- The hero film fills `min-h-[calc(100svh-118px)]` with `object-cover`; the left scrim stays ≥0.88 ink through the copy column, and the footage chip is desktop-only.
+- **Desktop (`lg`):** centered hero copy over a full-bleed film with `RotatingBadge` (bottom-left), scroll cue (bottom-centre) and footage chip (bottom-right); full floating pill nav appears at `lg` (compact) and widens at `xl`; bento 12-col; configurator 2-col with sticky spec card; industries 4-up; footer 4-col. The hero scroll cue uses `.hero-scroll-cue` (visible at `min-width: 1024px` and `min-height: 880px`) so short laptop viewports keep the copy clear.
+- **Wide (`xl+`):** roomier nav links and search pill with `⌘K`; product grid 3-up; hero h1 at `5.6rem`.
+- The hero film fills `min-h-[calc(100svh-118px)]` with `object-cover`; the centered radial scrim reaches ~0.79 ink at the core and fades out by ~84% of the ellipse, and the footage chip is desktop-only.
 
 ## 13. Content Voice
 
@@ -361,7 +373,8 @@ All animation is purposeful and restrained to reinforce the engineering story:
 | --- | --- |
 | Design tokens, utilities, keyframes | `src/index.css` (`@theme`, `@layer components`, keyframes) |
 | Page composition | `src/App.tsx` (mounts `ScrollProgress`, header, sections, dialogs, providers) |
-| Hero | `src/components/site/Hero.tsx`, `AnimatedNumber.tsx` |
+| Hero | `src/components/site/Hero.tsx`, `AnimatedNumber.tsx`, `MotionGraphics.tsx` (`HeroParticles`, `RotatingBadge`) |
+| Motion graphics primitives | `src/components/site/MotionGraphics.tsx` (`SpotlightCard`, `RotatingBadge`, `WireTrace`, `HeroParticles`) + CSS utilities in `src/index.css` |
 | Marquee | `src/components/site/CapabilityMarquee.tsx` |
 | Catalogue & accents | `src/components/site/ProductCatalog.tsx` (`CATEGORY_ACCENT`), `ProductDialog.tsx` |
 | Configurator | `src/components/site/Configurator.tsx` |
@@ -370,7 +383,7 @@ All animation is purposeful and restrained to reinforce the engineering story:
 | Capabilities pillars | `src/components/site/Capabilities.tsx` (`PILLARS[].tone`) |
 | Reveal/labels | `src/components/site/Reveal.tsx` |
 | Scroll progress | `src/components/site/ScrollProgress.tsx` |
-| Header/mega menu | `src/components/site/Header.tsx` (`CATEGORY_LINKS[].dot`) |
+| Header/mega menu | `src/components/site/Header.tsx` (`CATEGORY_LINKS[].tile`) |
 | Data (products, FAQs, company) | `src/lib/data.ts` |
 | SEO, JSON-LD, preload | `index.html`, `public/robots.txt`, `public/sitemap.xml` |
 | Image pipeline | `scripts/process-images.mjs`, sources in `assets-source/` |

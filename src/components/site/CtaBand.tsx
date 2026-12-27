@@ -1,9 +1,10 @@
-import { ArrowUpRight, Check, Phone, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Check, Phone, ShieldCheck, Zap } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { COMPANY } from '@/lib/data'
 import { useEnquiry } from '@/lib/enquiry'
 import { assetUrl } from '@/lib/utils'
+import { RotatingBadge, WireTrace } from './MotionGraphics'
 import { Reveal } from './Reveal'
 
 const POINTS = ['GST-verified manufacturer', 'Customised packaging', 'Pan-India road dispatch']
@@ -30,6 +31,24 @@ export function CtaBand() {
             aria-hidden="true"
           />
           <div className="absolute inset-0 bg-[#070b18]/82 sm:hidden" aria-hidden="true" />
+          <div
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_78%_20%,rgba(22,104,255,0.22),transparent_70%)]"
+            aria-hidden="true"
+          />
+          <div
+            className="aurora-drift pointer-events-none absolute -top-24 -left-20 size-72 rounded-full bg-[radial-gradient(circle,rgba(43,212,200,0.2),transparent_65%)] blur-3xl"
+            aria-hidden="true"
+          />
+          <WireTrace
+            className="pointer-events-none absolute right-0 bottom-0 hidden h-[380px] w-[600px] opacity-55 lg:block"
+            stroke="rgba(190, 225, 255, 0.55)"
+          />
+          <RotatingBadge
+            text="CUSTOM CORDS · HARNESSES · PVC CABLES · "
+            duration="30s"
+            className="pointer-events-none absolute top-6 right-6 hidden size-[96px] rounded-full border border-white/18 bg-[#070b18]/45 text-white/80 backdrop-blur-md lg:inline-flex"
+            center={<Zap className="size-4.5 text-sun drop-shadow-[0_0_10px_rgba(255,210,63,0.7)]" />}
+          />
 
           <div className="relative max-w-2xl px-6 py-10 sm:px-12 sm:py-14 lg:px-16 lg:py-16">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.06] px-3.5 py-1.5 backdrop-blur">
@@ -54,7 +73,7 @@ export function CtaBand() {
                 type="button"
                 size="xl"
                 onClick={() => setOpen(true)}
-                className="group h-13 border-0 bg-sun px-6 text-ink shadow-[0_20px_46px_-18px_rgba(255,210,63,0.85)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffe066] hover:shadow-[0_26px_52px_-16px_rgba(255,210,63,0.95)]"
+                className="btn-shine group h-13 border-0 bg-sun px-6 text-ink shadow-[0_20px_46px_-18px_rgba(255,210,63,0.85)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffe066] hover:shadow-[0_26px_52px_-16px_rgba(255,210,63,0.95)]"
               >
                 Request a quote
                 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -13,7 +13,7 @@ Built with real 2K photography, a photography-first industrial art direction (Sp
 ## Highlights
 
 - **Real photography throughout** — copper wire coils, PVC granules, colour-coded wire bundles, cable reels and Ragam's own IndiaMART product photos, delivered as responsive WebP (`2400×1800` + `800×600` cards, up to `2560×1440` section imagery).
-- **Bright, moving design system** — electric blue → aqua CTAs, sun-yellow conversion accents, category-coded product cards, rainbow scroll progress, animated marquee band, count-up hero stats, floating photo tiles, a scroll-linked quality timeline and gradient-bordered live spec card. Fully documented in [`DESIGN.md`](./DESIGN.md).
+- **Bright, moving design system** — floating off-white glass pill menubar (shrinking capsule, scroll-spy sliding active pill, 3-column Products mega menu, restyled mobile sheet), electric blue → aqua CTAs, sun-yellow conversion accents, category-coded product cards, rainbow scroll-progress bar with comet head, tilted two-row marquee band, count-up hero stats, scroll-linked quality timeline with a travelling pulse dot, pointer-tracking spotlight cards, drifting aurora glows and current traces, rotating circular seals, hero constellation particles, and a gradient-bordered live spec card. Fully documented in [`DESIGN.md`](./DESIGN.md).
 - **Product catalogue** — 22 featured products across Power Cords (8), Wiring Harness (4) and Wires & Cables (10): 2-pin, 3-pin, computer, A/V and plastic cords; power supply, extension and DC power cords; home appliance & multi-colour harnesses, harness cords and connector cables; multi-core PVC, ribbon, HDMI, SATA, VGA, USB adapter, RCA, auxiliary, microphone and ESD grounding cables. Instant category filter + keyword search across descriptions and specs; product dialogs with Overview / Specifications / Customisation tabs.
 - **Catalogue expansion from IndiaMART** — the cable & power items from IndiaMART's [PCI cards / cables / adapters category page](https://dir.indiamart.com/indianexporters/pci-cards-adapters.html) were added as made-to-order products (Computer Cables, Power Cords, AV Cables and USB Converters groups). Non-cable groups on that page (motherboards, USB dongles/hubs, server processors, SCSI connectors) were intentionally excluded; photography uses Wikimedia Commons / Pexels sources with full credits in [`CREDITS.md`](./CREDITS.md).
 - **Custom-spec configurator** — choose family, connector/end, length and colour; live reference code (`RG-PC-3P-100-BK`), animated preview and one-click add to enquiry.
@@ -30,7 +30,7 @@ Built with real 2K photography, a photography-first industrial art direction (Sp
 | Framework | React 19 + TypeScript 7 + Vite 8 |
 | Styling | Tailwind CSS v4 (`@theme` tokens, custom utilities, keyframes) |
 | Components | shadcn-style primitives built on Radix UI (`src/components/ui`) — manually maintained |
-| Motion | `motion` (`motion/react`): reveals, layout transitions, scroll progress, scroll-linked timeline, count-up numbers |
+| Motion | `motion` (`motion/react`): reveals, layout transitions, scroll progress, scroll-linked timeline, hero pointer parallax, count-up numbers; plus lightweight CSS + canvas motion graphics (`MotionGraphics.tsx`) |
 | Forms | React Hook Form + Zod |
 | UI utilities | lucide-react icons, cmdk, sonner, class-variance-authority, tailwind-merge |
 | Fonts | Sora Variable (display), Manrope Variable (body), JetBrains Mono Variable (engineering labels) — self-hosted via Fontsource |
@@ -83,23 +83,24 @@ Dev-only 3D studio: `http://127.0.0.1:5173/?studio=1`.
 │     └─ site/                   Header, Hero, CapabilityMarquee, ProductCatalog, ProductDialog,
 │                                Capabilities, Story, Configurator, Process, Industries, Faq,
 │                                CtaBand, Footer, EnquirySheet, CommandMenu, Reveal, ScrollProgress,
-│                                AnimatedNumber, Logo
+│                                MotionGraphics, AnimatedNumber, Logo
 └─ .github/workflows/deploy.yml  GitHub Pages build + deploy
 ```
 
 ## Page sections
 
-1. **Hero** — full-bleed 8 s silent process film (copper → drawing → extrusion → stripping → crimping → moulding → finished coil) behind an ink scrim, count-up stats (`40+ yrs`, `36 products`, `15 yrs`), gradient CTAs. Reduced-motion visitors get the poster frame.
-2. **Capability marquee** — bright electric → aqua band with product keywords.
-3. **Product range (`#products`)** — search + category filters, 22 category-coded product cards, spec dialogs, add-to-enquiry.
-4. **Capabilities (`#capabilities`)** — dark bento: production rack, bright annealed copper, PVC batches, four manufacturing pillars (grommets, strain relief, testing & packing, wire bundles & looms).
-5. **About (`#about`)** — company facts (Est. 1983, GSTIN, turnover band, IndiaMART history) + real product showcase.
-6. **Customisation (`#customise`)** — interactive configurator, animated live spec card, 3-step custom order process.
-7. **Quality & process (`#quality`)** — scroll-linked 4-step quality timeline over real cable-reel photography.
-8. **Industries (`#industries`)** — 8 application areas with bright gradient icon tiles.
-9. **FAQ (`#faq`)** — six common buyer questions with accordion.
-10. **Contact (`#contact`)** — neon-lit plug & socket photo band with quote CTA, phone and IndiaMART links.
-11. **Footer** — navigation, contact facts, GSTIN, image credits dialog, back-to-top.
+1. **Header** — dark utility strip above a floating off-white glass pill (70 → 60px on scroll) with scroll-spy sliding active pill, 3-column Products mega menu (categories, popular products, customisation promo) and a numbered mobile sheet.
+2. **Hero** — full-bleed 8 s silent process film (copper → drawing → extrusion → stripping → crimping → moulding → finished coil) brightened behind a centered radial ink scrim, centered copy with glass eyebrow pill, count-up stats (`40+ yrs`, `36 products`, `15 yrs`), gradient CTAs, constellation particles, rotating seal, scroll cue and subtle film parallax. Reduced-motion visitors get the poster frame.
+3. **Capability marquee** — tilted two-row band: bright electric → aqua row drifting left over an ink row drifting right, with product keywords.
+4. **Product range (`#products`)** — search + category filters, 22 category-coded product cards, spec dialogs, add-to-enquiry.
+5. **Capabilities (`#capabilities`)** — dark bento: production rack, bright annealed copper, PVC batches, four manufacturing pillars (grommets, strain relief, testing & packing, wire bundles & looms) with spotlight hover, aurora blobs and current traces.
+6. **About (`#about`)** — company facts (Est. 1983, GSTIN, turnover band, IndiaMART history) + real product showcase.
+7. **Customisation (`#customise`)** — interactive configurator, animated live spec card, 3-step custom order process.
+8. **Quality & process (`#quality`)** — scroll-linked 4-step quality timeline with a travelling pulse dot over real cable-reel photography.
+9. **Industries (`#industries`)** — 8 application areas with bright gradient icon tiles and soft spotlight hover.
+10. **FAQ (`#faq`)** — six common buyer questions with accordion.
+11. **Contact (`#contact`)** — neon-lit plug & socket photo band with quote CTA, phone and IndiaMART links, current traces and rotating seal.
+12. **Footer** — navigation, contact facts, GSTIN, image credits dialog, back-to-top.
 
 ## Verified company facts used on the site
 
@@ -157,6 +158,7 @@ npm.cmd run preview     # http://localhost:4173/ (0.0.0.0:4173)
 
 - [`DESIGN.md`](./DESIGN.md) — full design system in Stitch / [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) format (chosen direction: SpaceX-inspired photography-first canvas + Ragam teal/navy/copper + UKB-inspired bright accents and component motion).
 - [UKB Electronics — Electronics Products](https://ukbelectronics.com/electronics-products/) — inspiration for bright colour energy and component motion only; no assets or copy were copied.
+- [MotionSites](https://www.motionsites.ai/) — layout and motion inspiration for the floating glass pill navigation, centered cinematic hero, constellation particles, rotating seals and spotlight/current motion graphics only; no assets or copy were copied.
 - Product, company and catalogue facts sourced from Ragam Enterprises' IndiaMART storefront and catalogue pages.
 - Photography credits: [`CREDITS.md`](./CREDITS.md).
 

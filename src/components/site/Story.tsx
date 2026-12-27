@@ -29,7 +29,11 @@ export function Story() {
           <div className="relative flex min-h-[500px] flex-col overflow-hidden rounded-[2.3rem] border border-line/80 bg-[radial-gradient(120%_110%_at_16%_6%,#1c2856_0%,#0d142c_54%,#070b18_100%)] p-5 text-white shadow-[0_44px_90px_-48px_rgba(11,16,32,0.75)] sm:p-6 lg:min-h-[580px]">
             <div className="pointer-events-none absolute inset-0 grid-lines" aria-hidden="true" />
             <div
-              className="pointer-events-none absolute -right-24 -bottom-24 size-72 rounded-full bg-[radial-gradient(circle,rgba(15,163,155,0.3),transparent_66%)] blur-2xl"
+              className="aurora-drift pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[conic-gradient(from_0deg,transparent_0%,rgba(43,212,200,0.35)_22%,transparent_44%,transparent_100%)] blur-2xl orbit-slower"
+              aria-hidden="true"
+            />
+            <div
+              className="aurora-drift-rev pointer-events-none absolute -right-24 -bottom-24 size-72 rounded-full bg-[radial-gradient(circle,rgba(15,163,155,0.3),transparent_66%)] blur-2xl"
               aria-hidden="true"
             />
 
@@ -107,7 +111,10 @@ export function Story() {
           <Reveal delay={0.1}>
             <dl className="mt-8 grid gap-px overflow-hidden rounded-[1.6rem] border border-line/80 bg-line/80 sm:grid-cols-2">
               {FACTS.map((fact) => (
-                <div key={fact.label} className="bg-white/75 px-5 py-4 backdrop-blur-sm">
+                <div
+                  key={fact.label}
+                  className="bg-white/75 px-5 py-4 backdrop-blur-sm transition-colors duration-300 hover:bg-white"
+                >
                   <dt className="eyebrow text-[0.6rem] text-muted-foreground/75">{fact.label}</dt>
                   <dd className="mt-1.5 font-display text-[1.05rem] leading-tight font-semibold tracking-[-0.025em] text-ink">
                     {fact.value}

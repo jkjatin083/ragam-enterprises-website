@@ -20,6 +20,7 @@ import {
 import { Separator } from '@/components/ui/separator'
 import { COMPANY, type CategoryId } from '@/lib/data'
 import { RagamLogo } from './Logo'
+import { WireTrace } from './MotionGraphics'
 
 const CATEGORY_LINKS: { id: CategoryId; label: string }[] = [
   { id: 'power-cords', label: 'Power cords' },
@@ -295,8 +296,16 @@ export function Footer() {
       <div className="bg-rainbow-line absolute inset-x-0 top-0 h-1" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 grid-lines opacity-40" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(15,163,155,0.14),transparent_66%)] blur-3xl"
+        className="aurora-drift pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(15,163,155,0.18),transparent_66%)] blur-3xl"
         aria-hidden="true"
+      />
+      <div
+        className="aurora-drift-rev pointer-events-none absolute -right-20 -bottom-24 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(22,104,255,0.14),transparent_66%)] blur-3xl"
+        aria-hidden="true"
+      />
+      <WireTrace
+        className="pointer-events-none absolute right-0 -bottom-10 hidden h-[320px] w-[520px] opacity-25 lg:block"
+        stroke="rgba(140, 190, 255, 0.55)"
       />
       <div className="container-page relative">
         <div className="grid gap-10 lg:grid-cols-[1.35fr_0.75fr_0.8fr_1.1fr] lg:gap-12">
