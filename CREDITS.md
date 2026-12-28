@@ -92,7 +92,3 @@ To add or swap an image:
 - [UKB Electronics — Electronics Products](https://ukbelectronics.com/electronics-products/) — referenced for bright colour energy and component motion ideas only. No imagery, logo, copy or code was copied.
 - [SpaceX](https://www.spacex.com/) via the awesome-design-md style library — referenced for photography-first layout principles.
 - [Adela](https://adela.co.in/index.php), [Volex power cords](https://www.volex.com/products/power-cords/) and [Adela Electricals on IndiaMART](https://www.indiamart.com/adela-electricals/) — referenced for information architecture and catalogue structure only.
-
-## 10. 3D product models (`public/models/`)
-
-- GLB models supplied locally (source files retained by Ragam), compressed with `@gltf-transform/cli` (dedup → weld → quantize → meshopt; 47 MB → 15.8 MB) without merging parts. Shown in the interactive 3D studio as representative previews — the coaxial BNC is labelled Speciality and the EV charger is labelled Concept model in the viewer; production specs are confirmed per enquiry (see `src/lib/models3d.ts`).

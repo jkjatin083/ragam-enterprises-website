@@ -30,7 +30,6 @@ Guidance for AI coding agents working in this repository.
 index.html                     SEO meta, Open Graph, JSON-LD, LCP preload, noscript
 public/                        favicon/PWA icons, og-cover.jpg, robots.txt, sitemap.xml, images/, video/
   video/                       Hero process film (ragam-hero-8s.mp4, 8 s silent loop) + poster
-  models/                      Meshopt-compressed GLB product models for the 3D studio (15.8 MB total)
   images/products/             WebP product cards (2400×1800 + 800×600 -sm)
   images/real/                 WebP hero/section photography
 assets-source/                 Original source photography (NOT deployed) + stock/ originals
@@ -39,7 +38,7 @@ src/
   App.tsx                      Page composition, providers, ScrollProgress, MotionConfig
   index.css                    Tailwind v4 tokens (@theme), utilities, keyframes, reduced motion
   main.tsx                     Entry; mounts App or StudioPage (?studio=)
-  StudioPage.tsx + src/three/  CordScenes = dev-only stills (?studio=1); GlbViewer = lazy homepage 3D studio viewer
+  StudioPage.tsx + src/three/  Dev-only Three.js cord studio (?studio=1); never mounted on the homepage
   lib/data.ts                  Company facts, products, categories, industries, process, FAQs
   lib/enquiry.tsx              Enquiry cart context + localStorage
   lib/site-context.ts          Actions context (openProduct, openSearch)
@@ -58,7 +57,7 @@ CREDITS.md                     Photography credits and usage
 ## Guardrails
 
 1. **Never run `npx shadcn ...` in this environment.** The CLI previously resolved to a sibling project (`C:\Users\Admin\ragam-enterprises`). UI primitives are hand-maintained in `src/components/ui`. Leave sibling ERP repos untouched.
-2. **Three.js stays out of the initial bundle.** The homepage 3D studio (`Product3DStudio.tsx` + `src/three/GlbViewer.tsx`) is dynamically imported only when the section nears the viewport (`IntersectionObserver`, `rootMargin: 400px`) — verify `three-vendor` never appears in `dist/index.html` modulepreloads after builds. Models in `public/models/` ship meshopt-compressed (`@gltf-transform/cli`: dedup → weld → quantize → meshopt; 47 MB → 15.8 MB, part names/materials preserved — never use `optimize`, which joins parts and breaks picking/explode). The dev-only stills studio remains at `?studio=1`.
+2. **No 3D on the homepage.** The production homepage ships no WebGL/Three.js code, GLB models or 3D product cards — the homepage 3D product studio was removed because the `three-vendor` chunk plus GLB downloads slowed the site down. Do not re-add it. The original Three.js cord studio remains dev-only at `?studio=1` (`import.meta.env.DEV`), stays in a separate `three-vendor` chunk in `vite.config.ts`, and must never appear in `dist/index.html` preloads or the production bundle.
 3. **Layout is full-width.** `.container-page` must stay `max-width: none` with `padding-inline: clamp(1.5rem, 3vw, 3.25rem)`. Inner text max-widths are fine; a centered page container is not.
 4. **Product photos with `blend: true`** (3-pin, computer, multi-color harness) rely on `.product-media` + `mix-blend-multiply` + `object-contain`. Do not switch them to `object-cover`.
 5. **Keep claims factual.** Only use verified facts already in `src/lib/data.ts`: Est. 1983, Narela New Delhi 110040, GSTIN 07AAIPB7632D1Z2 (registered 2017), proprietor Ravinder Nath Bhardwaj, 11–25 employees, ₹5–25 Cr turnover band, IndiaMART member since July 2011, 36 listed products, phone +91 8047 312 393 (IndiaMART line). Never invent certifications (ISO/BIS/ISI) or customers.
