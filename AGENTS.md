@@ -29,7 +29,7 @@ Guidance for AI coding agents working in this repository.
 ```
 index.html                     SEO meta, Open Graph, JSON-LD, LCP preload, noscript
 public/                        favicon/PWA icons, og-cover.jpg, robots.txt, sitemap.xml, images/, video/
-  video/                       Hero process film (ragam-hero-8s.mp4, 8 s silent loop) + poster
+  video/                       Hero process film (ragam-hero-480.mp4 default, ragam-hero-720.mp4 desktop; 8 s silent loops) + poster
   images/products/             WebP product cards (2400×1800 + 800×600 -sm)
   images/real/                 WebP hero/section photography
 assets-source/                 Original source photography (NOT deployed) + stock/ originals
@@ -68,6 +68,7 @@ CREDITS.md                     Photography credits and usage
 10. **Motion typing:** define reusable easings as `[number, number, number, number]` tuples when used inside `Variants`.
 11. **Menubar is always off-white.** The sticky `<header>` in `Header.tsx` is a transparent sticky wrapper (`pt-3`) holding a floating glass capsule (`rounded-[1.6rem] border-ink/10 bg-paper/88` → `bg-paper/94` + `backdrop-blur-2xl` when scrolled, `70px → 60px`). It stays in the off-white/paper family in both top and scrolled states (only height, background opacity and scroll shadow change) — keep the dark logo, ink nav links, recessed pill nav with white sliding active pill, and light search/menu pills; the utility strip above stays dark `#060915`. The mega menu panel is an `AnimatePresence` sibling under the capsule that relies on header `onMouseLeave`, outside pointerdown and Escape to close.
 12. **Catalogue size:** 22 featured products in `src/lib/data.ts` — Power Cords 8, Wiring Harness 4, Wires & Cables 10 — selected from Ragam's 36 IndiaMART listings and the cable/power groups on IndiaMART's [PCI cards/adapters category page](https://dir.indiamart.com/indianexporters/pci-cards-adapters.html). Header mega-menu shows the first 5 (`PRODUCTS.slice(0, 5)`); keep new items grouped by category. When adding products, update `index.html` (ItemList JSON-LD `numberOfItems` + item, keywords), `Footer.tsx` credits / `CREDITS.md` for any new imagery, and `README.md` counts.
+13. **Hero film stays light and smooth.** Only ship the 480p (`ragam-hero-480.mp4`, ~0.86 MB) and 720p (`ragam-hero-720.mp4`, ~1.9 MB) H.264 encodes plus the 1280×720 poster (~144 KB); never put the old 8.5 MB 1080p master back in `public/`. The colour grade is baked into the encodes and poster — do not put CSS `filter`, full-screen `noise-overlay` or `backdrop-blur` layers over the moving video. `Hero.tsx` picks a tier in `getTier()`: `off` = poster only (save-data, 2G, ≤2 cores & ≤2 GB), `lite` = 480p without particles or pointer parallax (≤4 cores or ≤4 GB), `full` = 720p + effects only on ≥768px viewports; every other phone/narrow window gets 480p. Keep the 3D studio out of the homepage (guardrail 2).
 
 ## Design change checklist
 

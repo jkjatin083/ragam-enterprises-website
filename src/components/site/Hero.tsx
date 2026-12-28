@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import {
   motion,
@@ -21,8 +21,29 @@ const STATS = [
   { value: 15, suffix: '', unit: 'yrs', label: 'On IndiaMART since 2011' },
 ]
 
-const HERO_VIDEO = assetUrl('video/ragam-hero-8s.mp4')
+const HERO_VIDEO_HD = assetUrl('video/ragam-hero-720.mp4')
+const HERO_VIDEO_SD = assetUrl('video/ragam-hero-480.mp4')
 const HERO_POSTER = assetUrl('video/ragam-hero-poster.jpg')
+
+type DeviceHints = Navigator & {
+  deviceMemory?: number
+  connection?: { saveData?: boolean; effectiveType?: string }
+}
+
+/**
+ * off  = poster only (data saver, 2G, or a very weak machine)
+ * lite = 480p film, no parallax or particles
+ * full = 720p film with effects
+ */
+function getTier(): 'off' | 'lite' | 'full' {
+  const nav = navigator as DeviceHints
+  const cores = nav.hardwareConcurrency || 8
+  const memory = nav.deviceMemory || 8
+  if (nav.connection?.saveData || nav.connection?.effectiveType?.includes('2g')) return 'off'
+  if (cores <= 2 && memory <= 2) return 'off'
+  if (cores <= 4 || memory <= 4) return 'lite'
+  return 'full'
+}
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
@@ -45,6 +66,13 @@ export function Hero() {
   const reduce = useReducedMotion()
   const sectionRef = useRef<HTMLElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const [tier] = useState(getTier)
+  const still = reduce || tier === 'off'
+  const lite = still || tier === 'lite'
+  const videoSrc =
+    tier === 'full' && window.matchMedia('(min-width: 768px)').matches
+      ? HERO_VIDEO_HD
+      : HERO_VIDEO_SD
 
   // Subtle pointer parallax so the film feels alive behind the centered copy.
   const pointerX = useMotionValue(0)
@@ -55,7 +83,7 @@ export function Hero() {
   const filmY = useTransform(smoothY, [-0.5, 0.5], [-10, 10])
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLElement>) => {
-    if (reduce || event.pointerType === 'touch') return
+    if (lite || event.pointerType === 'touch') return
     const rect = event.currentTarget.getBoundingClientRect()
     pointerX.set((event.clientX - rect.left) / rect.width - 0.5)
     pointerY.set((event.clientY - rect.top) / rect.height - 0.5)
@@ -71,7 +99,7 @@ export function Hero() {
   useEffect(() => {
     const section = sectionRef.current
     const video = videoRef.current
-    if (reduce || !section || !video) return
+    if (still || !section || !video) return
 
     video.muted = true
     const observer = new IntersectionObserver(
@@ -86,7 +114,7 @@ export function Hero() {
     )
     observer.observe(section)
     return () => observer.disconnect()
-  }, [reduce])
+  }, [still])
 
   return (
     <section
@@ -101,21 +129,21 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <motion.div
           className="absolute -inset-[2.5%]"
-          style={reduce ? undefined : { x: filmX, y: filmY }}
+          style={lite ? undefined : { x: filmX, y: filmY }}
         >
-          {reduce ? (
+          {still ? (
             <img
               src={HERO_POSTER}
               alt=""
               width={1920}
               height={1080}
-              className="size-full object-cover brightness-[1.2] contrast-[1.03] saturate-[1.12]"
+              className="size-full object-cover"
             />
           ) : (
             <video
               ref={videoRef}
-              className="size-full object-cover brightness-[1.2] contrast-[1.03] saturate-[1.12]"
-              src={HERO_VIDEO}
+              className="size-full object-cover"
+              src={videoSrc}
               poster={HERO_POSTER}
               autoPlay
               muted
@@ -132,10 +160,11 @@ export function Hero() {
         <div className="absolute inset-0 hidden bg-[radial-gradient(ellipse_64%_72%_at_50%_50%,rgba(5,9,21,0.79)_0%,rgba(5,9,21,0.57)_36%,rgba(5,9,21,0.2)_64%,rgba(5,9,21,0.03)_84%,rgba(5,9,21,0)_100%)] lg:block" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_92%_64%_at_50%_50%,rgba(5,9,21,0.6)_0%,rgba(5,9,21,0.28)_58%,rgba(5,9,21,0)_100%)] lg:hidden" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,9,21,0.6)_0%,rgba(5,9,21,0.16)_17%,rgba(5,9,21,0.02)_46%,rgba(5,9,21,0.54)_100%)]" />
-        <div className="noise-overlay absolute inset-0" />
 
         {/* Constellation sparks drifting across the open sides of the frame */}
-        <HeroParticles className="opacity-80 [mask-image:radial-gradient(ellipse_42%_50%_at_50%_50%,transparent_12%,black_78%)]" />
+        {!lite && (
+          <HeroParticles className="opacity-80 [mask-image:radial-gradient(ellipse_42%_50%_at_50%_50%,transparent_12%,black_78%)]" />
+        )}
 
         {/* Thin luminous frame + corner ticks (HUD-inspired cinematic crop) */}
         <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent_0%,rgba(43,212,200,0.55)_30%,rgba(255,224,102,0.65)_50%,rgba(43,212,200,0.55)_70%,transparent_100%)] opacity-70" />
@@ -154,7 +183,7 @@ export function Hero() {
         >
           <motion.div
             variants={fadeUp}
-            className="inline-flex items-center gap-2.5 rounded-full border border-white/16 bg-[#050915]/42 py-1.5 pr-4 pl-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl"
+            className="inline-flex items-center gap-2.5 rounded-full border border-white/16 bg-[#050915]/42 py-1.5 pr-4 pl-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
           >
             <span className="relative flex size-4 items-center justify-center">
               <span className="pulse-ring absolute inline-flex size-3 rounded-full bg-sun/70" />
@@ -210,7 +239,7 @@ export function Hero() {
               asChild
               size="xl"
               variant="outline"
-              className="group h-13 border-white/25 bg-[#050915]/35 px-7 text-white backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-sun/50 hover:bg-[#050915]/55 hover:text-white"
+              className="group h-13 border-white/25 bg-[#050915]/35 px-7 text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-sun/50 hover:bg-[#050915]/55 hover:text-white"
             >
               <a href="#customise">
                 <Sparkles className="size-4 text-sun transition-transform duration-500 group-hover:rotate-12" />
@@ -244,7 +273,7 @@ export function Hero() {
             {STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-white/14 bg-[#050915]/42 px-2.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-md transition-colors duration-300 hover:border-white/25 hover:bg-[#050915]/55 sm:px-4 sm:py-3.5"
+                className="rounded-2xl border border-white/14 bg-[#050915]/42 px-2.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] transition-colors duration-300 hover:border-white/25 hover:bg-[#050915]/55 sm:px-4 sm:py-3.5"
               >
                 <dt className="sr-only">{stat.label}</dt>
                 <dd>
@@ -271,7 +300,7 @@ export function Hero() {
         <RotatingBadge
           text="RAGAM ENTERPRISES · EST. 1983 · NARELA · "
           duration="26s"
-          className="size-[104px] rounded-full border border-white/16 bg-[#050915]/45 text-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md"
+          className="size-[104px] rounded-full border border-white/16 bg-[#050915]/45 text-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
           center={<Zap className="size-5 text-sun drop-shadow-[0_0_10px_rgba(255,210,63,0.7)]" />}
         />
       </div>
@@ -285,14 +314,14 @@ export function Hero() {
         <span className="font-mono text-[0.55rem] font-semibold tracking-[0.24em] uppercase">
           Scroll
         </span>
-        <span className="relative flex h-9 w-5 items-start justify-center rounded-full border border-white/28 bg-[#050915]/35 pt-1.5 backdrop-blur">
+        <span className="relative flex h-9 w-5 items-start justify-center rounded-full border border-white/28 bg-[#050915]/35 pt-1.5">
           <span className="scroll-dot block size-1 rounded-full bg-sun shadow-[0_0_8px_rgba(255,210,63,0.9)]" />
         </span>
         <ArrowDown className="size-3 opacity-0 transition-all duration-300 group-hover:translate-y-0.5 group-hover:opacity-100" />
       </a>
 
       {/* Quiet disclosure that the film is representative process footage */}
-      <div className="pointer-events-none absolute right-8 bottom-7 z-10 hidden items-center gap-2 rounded-full border border-white/16 bg-[#050915]/45 px-3 py-1.5 font-mono text-[0.58rem] font-semibold tracking-[0.14em] text-white/72 uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-md lg:inline-flex">
+      <div className="pointer-events-none absolute right-8 bottom-7 z-10 hidden items-center gap-2 rounded-full border border-white/16 bg-[#050915]/45 px-3 py-1.5 font-mono text-[0.58rem] font-semibold tracking-[0.14em] text-white/72 uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] lg:inline-flex">
         <span className="relative flex size-2 items-center justify-center">
           <span className="pulse-ring absolute inline-flex size-2 rounded-full bg-sun/60" />
           <span className="relative inline-flex size-1 rounded-full bg-sun" />

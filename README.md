@@ -66,7 +66,7 @@ Dev-only 3D studio: `http://127.0.0.1:5173/?studio=1`.
 ├─ public/
 │  ├─ images/products/           Product card WebPs (2400×1800 + 800×600 -sm)
 │  ├─ images/real/               Section photography WebPs
-│  ├─ video/                     Silent 8 s hero process film + poster frame
+│  ├─ video/                     Silent 8 s hero process film (480p default + 720p desktop) + poster frame
 │  ├─ favicon.svg, android-chrome-*.png, apple-touch-icon.png
 │  ├─ og-cover.jpg               Social share cover (1200×630)
 │  ├─ robots.txt, sitemap.xml, site.webmanifest
@@ -90,7 +90,7 @@ Dev-only 3D studio: `http://127.0.0.1:5173/?studio=1`.
 ## Page sections
 
 1. **Header** — dark utility strip above a floating off-white glass pill (70 → 60px on scroll) with scroll-spy sliding active pill, 3-column Products mega menu (categories, popular products, customisation promo) and a numbered mobile sheet.
-2. **Hero** — full-bleed 8 s silent process film (copper → drawing → extrusion → stripping → crimping → moulding → finished coil) brightened behind a centered radial ink scrim, centered copy with glass eyebrow pill, count-up stats (`40+ yrs`, `36 products`, `15 yrs`), gradient CTAs, constellation particles, rotating seal, scroll cue and subtle film parallax. Reduced-motion visitors get the poster frame.
+2. **Hero** — full-bleed 8 s silent process film (copper → drawing → extrusion → stripping → crimping → moulding → finished coil) with its colour grade baked into the encodes, behind a centered radial ink scrim. The 480p film (`ragam-hero-480.mp4`, ~0.86 MB) is the default and loads on every phone and narrow window; the 720p film (~1.9 MB) is reserved for capable desktops. Low-power devices get a lite tier (480p, no particles or parallax) and save-data/2G/very weak devices or reduced-motion visitors get the poster frame only. Centered copy with eyebrow pill, count-up stats (`40+ yrs`, `36 products`, `15 yrs`), gradient CTAs, rotating seal and scroll cue complete the section.
 3. **Capability marquee** — single tilted ink band drifting right with teal dot separators and product keywords.
 4. **Product range (`#products`)** — search + category filters, 22 category-coded product cards, spec dialogs, add-to-enquiry.
 5. **Capabilities (`#capabilities`)** — dark bento: production rack, bright annealed copper, PVC batches, four manufacturing pillars (grommets, strain relief, testing & packing, wire bundles & looms) with spotlight hover, aurora blobs and current traces.

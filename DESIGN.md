@@ -129,7 +129,7 @@ motion:
   easing: "cubic-bezier(0.16, 1, 0.3, 1)"
   reveal: "opacity 0→1 + translateY 28px (optional scale), 0.8s, stagger 0.045–0.08s"
   hover-lift: "translateY(-6px) on product cards; -4px to -6px on interactive cards"
-  hero-film: "full-bleed 8 s muted looping process film (1920×1080, 24 fps) behind centered copy, brightness 1.2, subtle pointer parallax; pauses when scrolled out of view"
+  hero-film: "full-bleed 8 s muted looping process film (854×480 `ragam-hero-480.mp4` by default and on mobile/lite devices; 1280×720 `ragam-hero-720.mp4` only on capable desktops ≥768px; poster only on save-data, 2G, very weak hardware or reduced motion) behind centered copy, colour grade baked into the encodes and poster, subtle pointer parallax on the full tier; pauses when scrolled out of view"
   hero-particles: "lightweight canvas constellation drifting on the open sides of the hero, pointer-linked and paused off-screen"
   marquee: "single tilted ink band (#070b18) drifting right, 46s linear loop; pauses on hover"
   scroll-progress: "3px rainbow bar fixed top, spring scaleX, with a comet head"
@@ -161,7 +161,7 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 
 | Order | Section | Surface | Purpose |
 | --- | --- | --- | --- |
-| 1 | Header + Hero | Floating off-white glass pill over full-bleed process film (`ragam-hero-8s.mp4`) under a light radial ink scrim, `#050915` fallback | Cinematic first impression, centered copy over visible film |
+| 1 | Header + Hero | Floating off-white glass pill over full-bleed process film (`ragam-hero-480.mp4` default, `ragam-hero-720.mp4` on capable desktops) under a light radial ink scrim, `#050915` fallback | Cinematic first impression, centered copy over visible film |
 | 2 | Capability marquee | **Ink band** (`#070b18`) with teal-dot product keywords | Dark grounding strip between hero film and paper catalogue |
 | 3 | Product catalogue | Warm paper (`#f5f2ec`), white cards | Calm, scannable browsing of 22 products |
 | 4 | Capabilities bento | Ink (`#0b1020`) | Material story — cable rack, conductor, PVC batches, pillars |
@@ -272,11 +272,12 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 - Quality collage: zoom-on-hover cable-reel photo, floating inset photo, sun-yellow GST verification pill.
 
 ### Hero (centered cinematic)
-- Full-bleed process film (`brightness 1.2`, `contrast 1.03`, `saturate 1.12`) fills `min-h-[calc(100svh-118px)]`; subtle pointer parallax on the film layer (`useMotionValue`/`useSpring`/`useTransform`, skipped for touch and reduced motion).
-- Legibility: light centered radial scrim (desktop + mobile variants), top/bottom vertical gradient, `noise-overlay`, thin luminous top hairline and corner crop ticks. The film stays visibly bright on the open sides.
-- Copy is centered over the film: glass eyebrow pill with pulse dot, 2-line `text-gradient-bright text-gradient-animate` headline, brighter paragraph, gradient primary CTA (`btn-shine`) + glass secondary CTA, trust chips and 3 glass stat cards.
-- Motion graphics: `HeroParticles` constellation canvas masked away from the centre, `RotatingBadge` seal bottom-left (desktop), animated scroll cue bottom-centre (desktop, only shown when the viewport is at least 1024×880 so it stays clear of the stat cards), and the `Process film · representative footage` chip bottom-right (desktop).
-- Reduced motion: static poster image instead of video, no particle canvas, no parallax.
+- Full-bleed process film fills `min-h-[calc(100svh-118px)]`. `ragam-hero-480.mp4` (854×480, ~0.9 MB) is the default and is used on every sub-768px window and lite device; `ragam-hero-720.mp4` (1280×720, ~1.9 MB) loads only on capable desktops ≥768px. The brightness/contrast/saturation grade is baked into both encodes and the poster, so no CSS `filter` runs on the video layer. Subtle pointer parallax (`useMotionValue`/`useSpring`/`useTransform`) runs on the full tier only — skipped for lite devices, touch and reduced motion.
+- Device tiers (`getTier()` in `Hero.tsx`): `off` renders the poster only (save-data, 2G, or ≤2 cores with ≤2 GB memory); `lite` plays the 480p film without parallax or particles (≤4 cores or ≤4 GB); `full` plays the 720p film on ≥768px viewports with effects. Every other phone or narrow window gets the 480p film.
+- Legibility: light centered radial scrim (desktop + mobile variants), top/bottom vertical gradient, thin luminous top hairline and corner crop ticks. The film stays visibly bright on the open sides.
+- Copy is centered over the film: eyebrow pill with pulse dot, 2-line `text-gradient-bright text-gradient-animate` headline, brighter paragraph, gradient primary CTA (`btn-shine`) + glass secondary CTA, trust chips and 3 glass stat cards. No `backdrop-blur`, `noise-overlay` or CSS colour filters sit above the moving film.
+- Motion graphics: on the full tier only, `HeroParticles` constellation canvas is masked away from the centre; `RotatingBadge` seal bottom-left (desktop), animated scroll cue bottom-centre (desktop, only shown when the viewport is at least 1024×880 so it stays clear of the stat cards), and the `Process film · representative footage` chip bottom-right (desktop) remain in all modes.
+- Reduced motion / `off` tier: static poster image instead of video, no particle canvas, no parallax.
 
 ### Capabilities (dark bento)
 - Large cable-rack photo tile with caption overlay; conductor card with copper “Cu” watermark and orbiting conic halo; PVC-granules photo tile; four pillar cards with differently tinted icon tiles (teal-bright, sun, tangerine, violet) that straighten and scale on hover.
@@ -302,7 +303,7 @@ The page intentionally alternates **dark cinematic bands** with **warm paper bro
 All animation is purposeful and restrained to reinforce the engineering story:
 
 - **Entrances:** `Reveal` fades/slides content 28px over `0.8s` with `[0.16, 1, 0.3, 1]` (optional `scale`); hero content staggers in at `0.08s`; hero stat numbers count up in `1.35s`; `SectionLabel` carries a pulsing status dot.
-- **Ambient:** the hero process film loops (8.0 s, silent, 120 BPM cut rhythm) with subtle pointer parallax and pauses via `IntersectionObserver` when the hero leaves the viewport; `HeroParticles` drifts and links on the open sides (paused off-screen, unmounted for reduced motion); the ink capability band drifts right; pulse rings on hero badge / footage chip; gradient hero text shimmers (`text-gradient-animate`); aurora blobs drift; `WireTrace` current pulses travel along circuit paths; circular `RotatingBadge` seals rotate.
+- **Ambient:** the hero process film loops (8.0 s, silent, 120 BPM cut rhythm) with subtle pointer parallax and pauses via `IntersectionObserver` when the hero leaves the viewport; `HeroParticles` drifts and links on the open sides on the full tier (paused off-screen, unmounted for lite tier and reduced motion); the ink capability band drifts right; pulse rings on hero badge / footage chip; gradient hero text shimmers (`text-gradient-animate`); aurora blobs drift; `WireTrace` current pulses travel along circuit paths; circular `RotatingBadge` seals rotate.
 - **Hover:** cards lift, images zoom, category shadows tint, icon tiles rotate, buttons lift and arrow icons nudge, `btn-shine` sweeps a highlight, product cards pass a `card-sheen` glint, `SpotlightCard` tracks the pointer with a soft radial glow, nav links slide an active pill.
 - **Scroll-linked:** rainbow progress bar + comet head; process timeline fill + travelling pulse dot; header capsule tightens `70px → 60px`; scroll-spy moves the nav pill.
 - **State changes:** category filtering reflows with layout + stagger; configurator image crossfades and spec code re-enters on every change; command palette and sheets use Radix transitions.
@@ -311,7 +312,7 @@ All animation is purposeful and restrained to reinforce the engineering story:
 ## 8. Photography
 
 - **Product cards (22 total — Power Cords 08, Wiring Harness 04, Wires & Cables 10):** Ragam Enterprises' own IndiaMART photos for 3-Pin Power Cords, Computer Cords and Multi-color Wire Harness Assembly (upscaled + studio-composited); Pexels product photography for 2-Pin, Audio & Video, Plastic, Home Appliances Wiring Harness and Extension Cords; Wikimedia Commons photography (public domain / CC BY / CC BY-SA, credited) for the added cable range — Ribbon, Power Supply, DC Power, Harness Cords, Connector, HDMI, SATA, VGA, USB Adapter, RCA, Auxiliary, Microphone and ESD Grounding Cords. All are WebP, 2400×1800 + 800×600 (`-sm`) responsive variants.
-- **Hero process film:** `public/video/ragam-hero-8s.mp4` (1920×1080, 24 fps, 8.0 s, H.264, silent) with poster `public/video/ragam-hero-poster.jpg`. Original edit + colour grade of representative wire/cable manufacturing footage — silent, captions and third-party marks removed, 8 s loop. A quiet bottom-right chip reads “Process film · representative footage”.
+- **Hero process film:** `public/video/ragam-hero-480.mp4` (854×480, H.264 Main, ~0.86 MB, default) and `public/video/ragam-hero-720.mp4` (1280×720, H.264 Main, ~1.9 MB, capable desktops only), 24 fps, 8.0 s, silent, faststart, with poster `public/video/ragam-hero-poster.jpg` (1280×720, ~144 KB). The brightness/contrast/saturation grade is baked into the encodes and poster. Original edit + colour grade of representative wire/cable manufacturing footage — silent, captions and third-party marks removed, 8 s loop. The old 8.5 MB 1080p master is not deployed. A quiet bottom-right chip reads “Process film · representative footage”.
 - **Real section photography (Pexels):** `pvc-granules` (capabilities), `cables-rack` (capabilities), `cable-reels` + `cable-reels-outdoor` (quality), `neon-plug` (CTA band). `copper-coils` and `wire-bundles` remain in the image library for reuse.
 - **Alt text formula:** `{Subject} — {qualifier} | Ragam Enterprises, New Delhi` for products; descriptive + “representative” disclaimers for stock imagery. Decorative images use `alt=""`.
 - **Disclosure:** every stock/representative image and film is labelled in-context (“Representative image”, “Ragam product photo”, hero “Process film · representative footage” chip, footer credits, CTA corner tag). The full credit list lives in `Footer.tsx` → Image credits dialog, mirrored in `CREDITS.md`.
@@ -321,7 +322,7 @@ All animation is purposeful and restrained to reinforce the engineering story:
 
 - Light cards rest on hairline borders, not heavy shadows; on hover they gain a soft category-tinted glow.
 - Dark surfaces rely on layered radial gradients, `.grid-lines`, and coloured blur halos instead of borders.
-- Hero film sits on `#050915` with a centered radial ink scrim sized to the copy, lighter top/bottom vertical scrims, a thin luminous top hairline, corner crop ticks and a soft-light noise overlay. Brightness is lifted (`brightness 1.2`) so the film reads clearly on the open sides; constellation particles sit between film and copy, masked out of the centre.
+- Hero film sits on `#050915` with a centered radial ink scrim sized to the copy, lighter top/bottom vertical scrims, a thin luminous top hairline and corner crop ticks. The lifted brightness/contrast/saturation grade is baked into the 480p and 720p encodes and the poster so the film reads clearly on the open sides without per-frame CSS filters; constellation particles sit between film and copy on the full tier only, masked out of the centre.
 
 ## 10. Accessibility
 

@@ -6,7 +6,7 @@ The same record is available in the site UI via **Footer → Image credits**.
 
 ## 1. Hero process film
 
-`public/video/ragam-hero-8s.mp4` (1920×1080, 24 fps, 8.0 s, H.264, silent) and its poster `public/video/ragam-hero-poster.jpg` are an original edit, re-frame and colour grade assembled from representative cable-manufacturing footage: copper drawing, wire extrusion, roller stripping/cutting, terminal crimping and injection moulding. All source audio, third-party logos and baked captions were removed. The film is **representative process footage** — it does not depict Ragam Enterprises' own plant, staff or finished products. Reduced-motion visitors are shown the poster frame instead of the looping video.
+`public/video/ragam-hero-720.mp4` (1280×720, with an 854×480 version in `ragam-hero-480.mp4`, 24 fps, 8.0 s, H.264, silent) and its poster `public/video/ragam-hero-poster.jpg` are an original edit, re-frame and colour grade assembled from representative cable-manufacturing footage: copper drawing, wire extrusion, roller stripping/cutting, terminal crimping and injection moulding. All source audio, third-party logos and baked captions were removed. The film is **representative process footage** — it does not depict Ragam Enterprises' own plant, staff or finished products. Reduced-motion visitors are shown the poster frame instead of the looping video.
 
 ## 2. Ragam Enterprises product photographs (own catalogue)
 
